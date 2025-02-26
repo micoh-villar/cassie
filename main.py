@@ -40,7 +40,7 @@ vector_store = FAISS.from_documents(text_chunks, embedding=embeddings)
 # )
 
 hf = HuggingFacePipeline.from_model_id(
-    model_id="TheBloke/Mistral-7B-Instruct-v0.1-GGUF",
+    model_id="mistralai/Mistral-7B-Instruct-v0.1",
     task="text-generation",
     pipeline_kwargs={"temperature": 0.75, "max_new_tokens": 300},
     # model_kwargs={"trust_remote_code": True}
