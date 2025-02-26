@@ -12,27 +12,13 @@ from langchain.llms import LlamaCpp
 from huggingface_hub import whoami
 from llama_cpp import Llama
 
-# Define the download URL and local path
-download_link = "https://huggingface.co/TheBloke/Mistral-7B-Instruct-v0.1-GGUF/resolve/main/mistral-7b-instruct-v0.1.Q4_K_M.gguf"
-model_filename = "mistral-7b-instruct-v0.1.Q4_K_M.gguf"
-model_local_path = os.path.join(os.getcwd(), model_filename)
+# Load model directly
+from transformers import AutoTokenizer, AutoModelForCausalLM
+
+tokenizer = AutoTokenizer.from_pretrained("deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B")
+model = AutoModelForCausalLM.from_pretrained("deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B")
 
 app = Flask(__name__)
-
-# Function to download the model if not already present
-def download_model():
-    if not os.path.exists(model_local_path):
-        print(f"Downloading model from {download_link}...")
-        response = requests.get(download_link)
-        if response.status_code == 200:
-            with open(model_local_path, "wb") as f:
-                f.write(response.content)
-            print(f"Model downloaded and saved to {model_local_path}")
-        else:
-            print("Failed to download the model.")
-
-# Call the download function to ensure the model is available
-download_model()
 
 # Configure PDF directory dynamically for deployment
 dirname = os.path.dirname(__file__)
@@ -54,19 +40,9 @@ text_chunks = text_splitter.split_documents(data)
 embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
 vector_store = FAISS.from_documents(text_chunks, embedding=embeddings)
 
-# Initialize LlamaCpp model
-llm = LlamaCpp(
-    streaming=True,
-    model_path=model_local_path,  # Path to the downloaded model
-    temperature=0.75,
-    top_p=1,
-    verbose=True,
-    n_ctx=4096
-)
-
 # Create QA chain
 QA = RetrievalQA.from_chain_type(
-    llm=llm,
+    llm=model,
     chain_type="stuff",
     retriever=vector_store.as_retriever(search_kwargs={"k": 2}),
 )
