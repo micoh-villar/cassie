@@ -8,15 +8,31 @@ from langchain.vectorstores import FAISS
 from langchain.document_loaders import PyPDFDirectoryLoader
 from langchain_community.llms import HuggingFaceHub
 from langchain_community.llms.huggingface_pipeline import HuggingFacePipeline
-
+from langchain.llms import LlamaCpp
+from huggingface_hub import whoami
 from llama_cpp import Llama
 
-
-from huggingface_hub import whoami
-
-user = whoami(token=os.environ["HF_TOKEN"])
+# Define the download URL and local path
+download_link = "https://huggingface.co/TheBloke/Mistral-7B-Instruct-v0.1-GGUF/resolve/main/mistral-7b-instruct-v0.1.Q4_K_M.gguf"
+model_filename = "mistral-7b-instruct-v0.1.Q4_K_M.gguf"
+model_local_path = os.path.join(os.getcwd(), model_filename)
 
 app = Flask(__name__)
+
+# Function to download the model if not already present
+def download_model():
+    if not os.path.exists(model_local_path):
+        print(f"Downloading model from {download_link}...")
+        response = requests.get(download_link)
+        if response.status_code == 200:
+            with open(model_local_path, "wb") as f:
+                f.write(response.content)
+            print(f"Model downloaded and saved to {model_local_path}")
+        else:
+            print("Failed to download the model.")
+
+# Call the download function to ensure the model is available
+download_model()
 
 # Configure PDF directory dynamically for deployment
 dirname = os.path.dirname(__file__)
@@ -27,9 +43,7 @@ if not os.path.exists(pdf_dir):
     os.makedirs(pdf_dir)
 
 # Load PDF documents and prepare the question-answering system
-loader = PyPDFDirectoryLoader(
-    pdf_dir
-)  # Change the loader to dynamically look in 'pdfs'
+loader = PyPDFDirectoryLoader(pdf_dir)  # Change the loader to dynamically look in 'pdfs'
 data = loader.load()
 
 # Split the text into chunks
@@ -40,26 +54,15 @@ text_chunks = text_splitter.split_documents(data)
 embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
 vector_store = FAISS.from_documents(text_chunks, embedding=embeddings)
 
-# hf = HuggingFaceHub(
-#     repo_id="Qwen/Qwen2.5-VL-7B-Instruct",
-#     task="text-generation",
-#     model_kwargs={"temperature": 0.75, "max_length": 500},
-# )
-
-# hf = HuggingFacePipeline.from_model_id(
-#     model_id="TheBloke/Mistral-7B-Instruct-v0.1-GGUF",
-#     task="text-generation",
-#     pipeline_kwargs={"temperature": 0.75, "max_new_tokens": 300},
-#     token=os.environ["HF_TOKEN"] 
-#     # model_kwargs={"trust_remote_code": True}
-# )
-
-llm = Llama.from_pretrained(
-	repo_id="TheBloke/Mistral-7B-Instruct-v0.1-GGUF",
-	filename="mistral-7b-instruct-v0.1.Q4_K_M.gguf",
+# Initialize LlamaCpp model
+llm = LlamaCpp(
+    streaming=True,
+    model_path=model_local_path,  # Path to the downloaded model
+    temperature=0.75,
+    top_p=1,
+    verbose=True,
+    n_ctx=4096
 )
-
-# llm = hf
 
 # Create QA chain
 QA = RetrievalQA.from_chain_type(
@@ -72,14 +75,12 @@ def generate_EASTella_response(user_query):
     result = QA({'query': user_query})
     return result['result']
 
-
 @app.route("/home")
 @app.route("/")
 def home():
     return render_template(
         "home.html"
     )  # Ensure you have home.html in the templates directory
-
 
 @app.route("/ask", methods=["POST"])
 def ask():
@@ -88,7 +89,6 @@ def ask():
         response = generate_EASTella_response(user_input)
         return jsonify({"answer": response})
     return jsonify({"answer": "Sorry, I couldn't understand that."})
-
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=7860, debug=True)
