@@ -44,7 +44,7 @@ vector_store = FAISS.from_documents(text_chunks, embedding=embeddings)
 # )
 
 hf = HuggingFacePipeline.from_model_id(
-    model_id="mistralai/Mistral-7B-Instruct-v0.1",
+    model_id="SakanaAI/TinySwallow-1.5B-Instruct-GGUF",
     task="text-generation",
     pipeline_kwargs={"temperature": 0.75, "max_new_tokens": 300},
     token=os.environ["HF_TOKEN"] 
