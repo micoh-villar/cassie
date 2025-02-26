@@ -9,6 +9,10 @@ from langchain.document_loaders import PyPDFDirectoryLoader
 from langchain_community.llms import HuggingFaceHub
 from langchain_community.llms.huggingface_pipeline import HuggingFacePipeline
 
+from huggingface_hub import whoami
+
+user = whoami(token=os.environ["HF_TOKEN"])
+
 app = Flask(__name__)
 
 # Configure PDF directory dynamically for deployment
