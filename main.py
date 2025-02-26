@@ -47,6 +47,7 @@ hf = HuggingFacePipeline.from_model_id(
     model_id="mistralai/Mistral-7B-Instruct-v0.1",
     task="text-generation",
     pipeline_kwargs={"temperature": 0.75, "max_new_tokens": 300},
+    token=os.environ["HF_TOKEN"] 
     # model_kwargs={"trust_remote_code": True}
 )
 
