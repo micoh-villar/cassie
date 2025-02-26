@@ -13,10 +13,7 @@ from huggingface_hub import whoami
 from llama_cpp import Llama
 
 # Load model directly
-from transformers import AutoTokenizer, AutoModelForCausalLM
-
-tokenizer = AutoTokenizer.from_pretrained("deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B")
-model = AutoModelForCausalLM.from_pretrained("deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B")
+from transformers import AutoTokenizer, AutoModelForCausalLM, pipeline
 
 app = Flask(__name__)
 
@@ -40,9 +37,16 @@ text_chunks = text_splitter.split_documents(data)
 embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
 vector_store = FAISS.from_documents(text_chunks, embedding=embeddings)
 
+
+tokenizer = AutoTokenizer.from_pretrained("deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B")
+model = AutoModelForCausalLM.from_pretrained("deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B")
+
+pipe = pipeline("text-generation", model=model, tokenizer=tokenizer)
+llm = HuggingFacePipeline(pipeline=pipe)
+
 # Create QA chain
 QA = RetrievalQA.from_chain_type(
-    llm=model,
+    llm=llm,
     chain_type="stuff",
     retriever=vector_store.as_retriever(search_kwargs={"k": 2}),
 )
