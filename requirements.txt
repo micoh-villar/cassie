@@ -9,6 +9,7 @@ certifi
 charset-normalizer
 click
 dataclasses-json
+diskcache
 faiss-cpu
 filelock
 Flask
@@ -32,6 +33,7 @@ langchain-core
 langchain-huggingface
 langchain-text-splitters
 langsmith
+llama_cpp_python
 MarkupSafe
 marshmallow
 mpmath
