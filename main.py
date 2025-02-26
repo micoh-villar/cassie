@@ -9,6 +9,9 @@ from langchain.document_loaders import PyPDFDirectoryLoader
 from langchain_community.llms import HuggingFaceHub
 from langchain_community.llms.huggingface_pipeline import HuggingFacePipeline
 
+from llama_cpp import Llama
+
+
 from huggingface_hub import whoami
 
 user = whoami(token=os.environ["HF_TOKEN"])
@@ -43,15 +46,20 @@ vector_store = FAISS.from_documents(text_chunks, embedding=embeddings)
 #     model_kwargs={"temperature": 0.75, "max_length": 500},
 # )
 
-hf = HuggingFacePipeline.from_model_id(
-    model_id="SakanaAI/TinySwallow-1.5B-Instruct-GGUF",
-    task="text-generation",
-    pipeline_kwargs={"temperature": 0.75, "max_new_tokens": 300},
-    token=os.environ["HF_TOKEN"] 
-    # model_kwargs={"trust_remote_code": True}
+# hf = HuggingFacePipeline.from_model_id(
+#     model_id="TheBloke/Mistral-7B-Instruct-v0.1-GGUF",
+#     task="text-generation",
+#     pipeline_kwargs={"temperature": 0.75, "max_new_tokens": 300},
+#     token=os.environ["HF_TOKEN"] 
+#     # model_kwargs={"trust_remote_code": True}
+# )
+
+llm = Llama.from_pretrained(
+	repo_id="TheBloke/Mistral-7B-Instruct-v0.1-GGUF",
+	filename="mistral-7b-instruct-v0.1.Q4_K_M.gguf",
 )
 
-llm = hf
+# llm = hf
 
 # Create QA chain
 QA = RetrievalQA.from_chain_type(
