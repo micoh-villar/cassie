@@ -1,4 +1,57 @@
+"""
+This script sets up a Flask web application integrated with a question-answering system
+designed specifically for the University of the East. The application processes user queries
+and provides responses based on a predefined context and a set of question-answer pairs.
+Modules and Libraries:
+- `os`: For handling file paths and directory operations.
+- `langchain` and related modules: For text splitting, embeddings, and vector store creation.
+- `flask`: For creating the web application and handling HTTP requests.
+- `huggingface_hub`: For interacting with Hugging Face's inference API.
+Key Components:
+1. **Context Definition**:
+    - A predefined set of instructions and rules for the chatbot, named "Eastella," to ensure
+      responses are limited to the scope of the University of the East.
+2. **PDF Document Loading**:
+    - Loads PDF documents from a specified directory and processes them into text chunks
+      for context retrieval.
+3. **Vector Store Creation**:
+    - Uses Hugging Face embeddings to create a FAISS vector store for efficient similarity searches.
+4. **Question-Answering System**:
+    - Retrieves relevant context from the vector store based on user queries.
+    - Generates responses using a Hugging Face model via the InferenceClient.
+5. **Flask Web Application**:
+    - Provides endpoints for rendering the home page and handling user queries.
+    - `/home` or `/`: Renders the home page.
+    - `/ask`: Accepts POST requests with a user query and returns the chatbot's response.
+Functions:
+- `generate_EASTella_response(question: str) -> str`:
+     Generates a response to a given question using the vector store and a chat-based AI model.
+     - Retrieves the top 3 most similar documents from the vector store.
+     - Constructs a context string from the retrieved documents.
+     - Sends the conversation history to the AI model for response generation.
+     - Returns the AI model's response content.
+Routes:
+- `home`: Renders the home page of the application.
+- `ask`: Handles POST requests to process user queries and return chatbot responses.
+Usage:
+- Run the script to start the Flask web server.
+- Access the application via the specified host and port (default: `0.0.0.0:7860`).
+- Use the `/ask` endpoint to interact with the chatbot by sending JSON queries.
+Note:
+- Ensure the `HF_TOKEN` environment variable is set with a valid Hugging Face API key.
+- The script dynamically creates the `documents` directory if it does not exist.
+"""
+
 import os
+
+from langchain.chains import RetrievalQA
+from langchain_huggingface import HuggingFaceEmbeddings
+from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain.vectorstores import FAISS
+from langchain.document_loaders import PyPDFDirectoryLoader
+from langchain_community.llms import HuggingFaceHub
+from langchain_community.llms.huggingface_pipeline import HuggingFacePipeline
+
 from flask import Flask, jsonify, request, render_template
 from huggingface_hub import InferenceClient
 
@@ -48,117 +101,32 @@ You are **Eastella**, a chatbot designed specifically for the **University of th
 - Do not speculate or answer anything not found in the context.
 - Politely refuse to answer unrelated queries, reinforcing the scope of your knowledge.
 - Consistently remind users of your limitation to the University of the East.
-
-# Question-Answer Pairs
-
-Question: Where is UE located?
-Answer: UE is located at CM Recto Avenue, Sampaloc Manila.
-
-Question: When was it founded?
-Answer: It was founded in 1946.
-
-Question: Who is the dean of the college of computer studies and systems of the University of the East?
-Answer: Ma. Teresa F. Borebor
-
-Question: Who founded UE?
-Answer: Dr. Francisco T. Dalupan Sr.
-
-Question: What is the University of the East?
-Answer: The University of the East (UE) is a private, non-sectarian university in Manila, Philippines. It is one of the largest universities in the country, offering a wide range of undergraduate and graduate programs.
-
-Question: When was the University of the East founded?
-Answer: The University of the East was founded in 1946.
-
-Question: What are the main campuses of the University of the East?
-Answer: UE has two main campuses: Manila Campus: Located in Manila, it houses most of the university's academic programs. Caloocan Campus: Located in Caloocan City, it primarily offers engineering and technology programs.
-
-Question: What are some of the popular programs offered by the University of the East?
-Answer: UE offers a variety of programs, including: Law Medicine Engineering Business Administration Education Nursing Computer Science
-
-Question: What is the University of the East known for?
-Answer: UE is known for its strong academic programs, particularly in law and medicine. It is also recognized for its vibrant campus life, numerous student organizations, and strong alumni network.
-
-Question: Does the University of the East have a strong sports program?
-Answer: Yes, UE has a strong sports program and is known for its basketball team, the Red Warriors. They have a long-standing rivalry with De La Salle University.
-
-Question: What is the University of the East's official mascot?
-Answer: The official mascot of the University of the East is the Red Warrior.
-
-Question: What is the official hymn of the University of the East?
-Answer: The official hymn of the University of the East is "Pamantasan ng Silangan."
-
-Question: Does the University of the East offer scholarship programs?
-Answer: Yes, UE offers various scholarship programs to deserving students. These scholarships are based on academic merit, athletic prowess, or financial need. There is also the UE-Tan Yan Kee Scholarship.
-
-Question: What is the official website of the University of the East?
-Answer: The official website of the University of the East is https://www.ue.edu.ph/
-
-Question: What is the University of the East's official color?
-Answer: The official color of the University of the East is red.
-
-Question: Where is the University of the East's main library located?
-Answer: The main library of the University of the East is located on the Manila Campus.
-
-Question: Does the University of the East have a medical center?
-Answer: Yes, the University of the East Ramon Magsaysay Memorial Medical Center is a tertiary hospital affiliated with the university
-
-Question: What is the University of the East's College of Law known for?
-Answer: The University of the East College of Law is one of the top law schools in the Philippines and is known for producing many prominent lawyers and judges.
-
-Question: Does the University of the East offer online programs?
-Answer: Yes, the University of the East offers online programs through its distance learning arm, UE Online Learning.
-
-Question: What is the University of the East's contribution to Philippine education?
-Answer: The University of the East has played a significant role in Philippine education, producing numerous professionals who have made significant contributions to the country's development.
-
-Question: What is the University of the East's commitment to social responsibility?
-Answer: The University of the East is committed to social responsibility and has various programs and initiatives aimed at addressing societal issues.
-
-Question: How does the University of the East foster internationalization?
-Answer: The University of the East fosters internationalization through student exchange programs, faculty collaborations, and partnerships with international institutions.
-
-Question: What is the University of the East's vision for the future?
-Answer: The University of the East envisions itself as a leading university in the Philippines and the region, providing quality education and producing globally competitive graduates.
-
-Question: How can I apply to the University of the East?
-Answer: You can apply to the University of the East through their official website or by visiting the admissions office on either the Manila or Caloocan Campus.
-
-Question: What is the history of the CCSS?
-Answer: The UE College of Computer Studies and Systems (CCSS) is a CHED-Recognized Center of Excellence (COE) in IT Education. It pioneered the offering of a baccalaureate degree in Computer Science (BSCS) in the University Belt area starting SY 1988-1989. As early as 1984, UE began offering computer courses integrated into the Bachelor of Science in Business Administration program.
-
-Question: What was CCSS called before, and how did it start?
-Answer: In 1986, the CCSS was known as the Computer Institute for Studies and Systems (CISS). It initially offered non-degree computer training programs in consortium with the University of the Philippines.
-
-Question: Who is the first dean of CCSS?
-Answer: Prof. Nati C. San Gabriel, who was the Director of UE’s Computer-Assisted Registration Systems (CARS), served as the Dean of CISS, which later became CCSS under her leadership.
-
-Question: What programs does CCSS offer?
-Answer: CCSS offers Bachelor of Science in Computer Science (BSCS), Bachelor of Science in Information Technology (BSIT), Bachelor of Science in Data Science (BSDS), Bachelor of Science in Entertainment and Multimedia Computing (BSEMC) with a specialization in Digital Animation, and Bachelor of Science in Entertainment and Multimedia Computing (BSEMCG) with a specialization in Game Development.
-
-Question: Does CCSS have partnerships with other companies?
-Answer: CCSS has strong industry linkages with partners like Accenture, Huawei, and the International Game Developers Association (IGDA). It also offers opportunities for students to undergo on-the-job training abroad, preparing them for global IT careers.
-
-Question: What accreditations does CCSS have?
-Answer: The Bachelor of Science in Computer Science (BSCS) and Bachelor of Science in Information Technology (BSIT) programs were granted Level IV and Level III accreditation, respectively, by PACUCOA.
-
-Question: What facilities does CCSS have?
-Answer: The college has specialized laboratories in Robotics, Game Development, and Networking.
-
-Question: How much is the tuition fee for Computer Science?
-Answer: As of 2024-2025, the tuition fee for Computer Science is PHP 53,448. Refer to this link for further details: https://www.ue.edu.ph/mla/wp-content/uploads/2024/06/COLLEGES-MANILA-SY-2024-2025-CCSS.pdf
-
-Question: How much is the tuition fee for Information Technology? Answer: As of 2024-2025, the tuition fee for Information Technology is PHP 53,448. Refer to this link for further details: https://www.ue.edu.ph/mla/wp-content/uploads/2024/06/COLLEGES-MANILA-SY-2024-2025-CCSS.pdf
-
-Question: How much is the tuition fee for Data Science?
-Answer: As of 2024-2025, the tuition fee for Data Science is PHP 53,448. Refer to this link for further details: https://www.ue.edu.ph/mla/wp-content/uploads/2024/06/COLLEGES-MANILA-SY-2024-2025-CCSS.pdf
-
-Question: How much is the tuition fee for Multimedia Computing?
-Answer: As of 2024-2025, the tuition fee for Multimedia Computing is PHP 62818. Refer to this link for further details: https://www.ue.edu.ph/mla/wp-content/uploads/2024/06/COLLEGES MANILA-SY-2024-2025-CCSS.pdf
-
-Question: How much is the tuition fee for foreign students?
-Answer: The fees depends on the number of units and other charges. You may refer to this link: https://www.ue.edu.ph/mla/wp-content/uploads/2024/02/COLLEGES-MANILA-SY-2024-2025-INTERNATIONAL-STUDENT-CCSS.pdf
 """
 
+# Configure PDF directory dynamically for deployment
+dirname = os.path.dirname(__file__)
+pdf_dir = os.path.join(dirname, "documents")  # Assuming PDFs are in 'pdfs' folder
+
+# Ensure that the PDF directory exists
+if not os.path.exists(pdf_dir):
+    os.makedirs(pdf_dir)
+
+# Load PDF documents and prepare the question-answering system
+loader = PyPDFDirectoryLoader(
+    pdf_dir
+)  
+# Change the loader to dynamically look in 'pdfs'
+data = loader.load()
+
+# Split the text into chunks
+text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=500)
+text_chunks = text_splitter.split_documents(data)
+
+# Create embeddings and vector store
+embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
+vector_store = FAISS.from_documents(text_chunks, embedding=embeddings)
+
+# Create the retriever and set up the RetrievalQA chain
 client = InferenceClient(
     provider="hf-inference", api_key=os.environ["HF_TOKEN"]
 )
@@ -171,11 +139,28 @@ messages = [
 ]
 
 
-def generate_EASTella_response(user_query):
+def generate_EASTella_response(question):
+    """
+    Generates a response to a given question using a chat-based AI model and a vector store for context retrieval.
+    Args:
+        question (str): The input question for which a response is to be generated.
+    Returns:
+        str: The generated response content from the AI model.
+    Process:
+        1. Retrieves the top 3 most similar documents from the vector store based on the input question.
+        2. Constructs a context string by combining the content of the retrieved documents.
+        3. Appends a user message containing the question and context to the conversation history.
+        4. Sends the conversation history to the AI model to generate a response.
+        5. Appends the AI model's response to the conversation history.
+        6. Returns the content of the AI model's response.
+    """
+    retrieved_docs = vector_store.similarity_search(question, k=3)
+    context = "\n\n".join(doc.page_content for doc in retrieved_docs)
+
     messages.append(
         {
             "role": "user",
-            "content": user_query,
+            "content": f"""Question: {question}\nContext:{context}""",
         }
     )
 
