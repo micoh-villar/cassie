@@ -4,3 +4,6 @@ langchain_community
 flask
 huggingface_hub
 pypdf
+faiss-gpu
+faiss-cpu
+sentence-transformers
