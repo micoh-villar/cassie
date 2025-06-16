@@ -1,3 +1,14 @@
+---
+title: EASTella Chatbot
+emoji: 🎓
+colorFrom: blue
+colorTo: purple
+sdk: gradio
+sdk_version: "4.44.0"
+app_file: main.py
+pinned: false
+---
+
 # EASTella - Enhanced Flask Implementation
 
 ## Overview
