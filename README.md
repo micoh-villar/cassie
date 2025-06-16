@@ -1,11 +1,9 @@
 ---
-title: EASTella Chatbot
-emoji: 🎓
-colorFrom: blue
-colorTo: purple
-sdk: gradio
-sdk_version: "4.44.0"
-app_file: main.py
+title: Eastella
+emoji: 🏆
+colorFrom: indigo
+colorTo: blue
+sdk: docker
 pinned: false
 ---
 
