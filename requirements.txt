@@ -1,9 +1,36 @@
-langchain
-langchain_huggingface
-langchain_community
+# Core Framework
 flask
-huggingface_hub
+flask-cors
+
+# Google Gemini API
+google-generativeai
+
+# Document Processing & RAG
+langchain
+langchain-community
+langchain_huggingface
 pypdf
-faiss-gpu
 faiss-cpu
 sentence-transformers
+
+# Text Processing
+nltk
+scikit-learn
+
+# Data & Utilities
+python-dotenv
+pydantic
+requests
+numpy
+
+# Development & Testing
+pytest
+pytest-flask
+black
+flake8
+
+# Production
+gunicorn
+
+# Logging & Monitoring
+structlog

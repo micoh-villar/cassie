@@ -17,7 +17,7 @@ const createChatli = (message, className) => {
 }
 
 const generateResponse = (incomingChatLi) => {
-    const API_URL = "/ask"; // Your Flask route
+    const API_URL = "/api/ask"; // Your Flask route
     const messageElement = incomingChatLi.querySelector("p");
 
     const requestOptions = {
@@ -71,8 +71,3 @@ chatInput.addEventListener("keydown", (e) => {
 sendChatBtn.addEventListener("click", handleChat);
 chatbotToggler.addEventListener("click", () => document.body.classList.toggle("show-chatbot"));
 chatbotCloseBtn.addEventListener("click", () => document.body.classList.remove("show-chatbot"));
-
-
-
-
-

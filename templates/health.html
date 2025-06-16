@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Health Status - {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <h2>System Health Status</h2>
+        
+        <!-- Overall Status -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Overall Status</h5>
+            </div>
+            <div class="card-body">
+                {% set status_class = 'success' if health_status.overall_status == 'healthy' else 'warning' if health_status.overall_status == 'degraded' else 'danger' %}
+                <span class="badge bg-{{ status_class }} fs-6">{{ health_status.overall_status.upper() }}</span>
+                
+                {% if health_status.engine_stats %}
+                <div class="mt-3">
+                    <small class="text-muted">
+                        Total Queries: {{ health_status.engine_stats.total_queries }} | 
+                        Success Rate: {{ "%.1f" | format(health_status.engine_stats.success_rate * 100) }}% |
+                        Avg Response Time: {{ "%.0f" | format(health_status.engine_stats.average_response_time_ms) }}ms
+                    </small>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Component Status -->
+        {% if health_status.components %}
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Component Status</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for component_name, component_status in health_status.components.items() %}
+                    <div class="col-md-6 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6 class="card-title">{{ component_name.upper() }}</h6>
+                                {% set comp_status_class = 'success' if component_status.status == 'healthy' else 'danger' %}
+                                <span class="badge bg-{{ comp_status_class }}">{{ component_status.status.upper() }}</span>
+                                
+                                {% if component_status.model %}
+                                <div class="mt-2">
+                                    <small class="text-muted">Model: {{ component_status.model }}</small>
+                                </div>
+                                {% endif %}
+                                
+                                {% if component_status.total_chunks %}
+                                <div class="mt-2">
+                                    <small class="text-muted">Total Chunks: {{ component_status.total_chunks }}</small>
+                                </div>
+                                {% endif %}
+                                
+                                {% if component_status.active_sessions is defined %}
+                                <div class="mt-2">
+                                    <small class="text-muted">Active Sessions: {{ component_status.active_sessions }}</small>
+                                </div>
+                                {% endif %}
+                                
+                                {% if component_status.error %}
+                                <div class="mt-2">
+                                    <small class="text-danger">Error: {{ component_status.error }}</small>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <div class="mt-4">
+            <a href="{{ url_for('web.home') }}" class="btn btn-primary">Back to Chat</a>
+            <button onclick="location.reload()" class="btn btn-outline-secondary">Refresh Status</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
