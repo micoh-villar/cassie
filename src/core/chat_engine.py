@@ -60,18 +60,18 @@ class ChatEngine:
             True if initialization successful
         """
         try:
-            logger.info("Initializing chat engine...")
+            logger.info("Initializing CASSIE chat engine...")
             
             # Initialize RAG service
             if not self.rag_service.initialize(force_rebuild_index):
                 logger.error("Failed to initialize RAG service")
                 return False
             
-            logger.info("Chat engine initialized successfully")
+            logger.info("CASSIE chat engine initialized successfully")
             return True
             
         except Exception as e:
-            logger.error(f"Failed to initialize chat engine: {e}")
+            logger.error(f"Failed to initialize CASSIE chat engine: {e}")
             return False
     
     def process_chat_request(self, request: ChatRequest) -> ChatResponse:
@@ -101,7 +101,7 @@ class ChatEngine:
                 conversation_history = []
                 if self.session_service and request.session_id:
                     conversation_history = self.session_service.get_conversation_history(
-                        request.session_id, max_turns=3
+                        request.session_id, max_turns=5  # Increased from 3 to 5 for better context
                     )
                 
                 # Step 3: Retrieve relevant context using RAG
@@ -191,7 +191,7 @@ class ChatEngine:
         processing_time = (time.time() - start_time) * 1000
         
         return ChatResponse(
-            answer="I'm sorry, but I cannot answer your query. I can only provide information related to the University of the East.",
+            answer="I'm sorry, but I cannot answer your query. I can only provide information related to BPI loan services based on my knowledge base.",
             query=request.query,
             session_id=request.session_id,
             processing_time_ms=processing_time,
@@ -255,7 +255,7 @@ class ChatEngine:
             True if successful
         """
         try:
-            return self.rag_service.initialize(force_rebuild=True)
+            return self.rag_service.force_rebuild_index()
         except Exception as e:
             logger.error(f"Failed to rebuild index: {e}")
             return False

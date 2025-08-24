@@ -1,5 +1,5 @@
 """
-Logging utilities for EASTella application.
+Logging utilities for CASSIE application.
 """
 
 import logging

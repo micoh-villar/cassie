@@ -118,11 +118,12 @@ def extract_question_keywords(text: str) -> List[str]:
         'do', 'does', 'did', 'will', 'shall', 'may', 'might'
     }
     
-    # University-specific keywords
-    university_keywords = {
-        'university', 'college', 'campus', 'dean', 'professor', 'student',
-        'program', 'course', 'degree', 'enrollment', 'admission', 'scholarship',
-        'library', 'dormitory', 'tuition', 'schedule', 'semester', 'faculty'
+    # BPI loan-specific keywords
+    loan_keywords = {
+        'loan', 'credit', 'mortgage', 'personal loan', 'business loan', 'car loan',
+        'interest rate', 'requirements', 'application', 'approval', 'documents',
+        'collateral', 'down payment', 'monthly payment', 'term', 'amount',
+        'eligibility', 'income', 'employment', 'credit score', 'debt ratio'
     }
     
     # Clean and tokenize
@@ -134,8 +135,8 @@ def extract_question_keywords(text: str) -> List[str]:
     # Add question words
     keywords.extend([word for word in words if word in question_words])
     
-    # Add university keywords
-    keywords.extend([word for word in words if word in university_keywords])
+    # Add loan keywords
+    keywords.extend([word for word in words if word in loan_keywords])
     
     # Add other significant words (length > 3, not common stopwords)
     stopwords = {'the', 'and', 'for', 'are', 'but', 'not', 'you', 'all', 'can', 'had', 'her', 'was', 'one', 'our', 'out', 'day', 'get', 'has', 'him', 'his', 'how', 'its', 'may', 'new', 'now', 'old', 'see', 'two', 'way', 'who', 'boy', 'did', 'man', 'car', 'she', 'use', 'her', 'now', 'oil', 'sit', 'way'}

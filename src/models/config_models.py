@@ -1,5 +1,5 @@
 """
-Configuration models for EASTella application.
+Configuration models for CASSIE application.
 """
 
 from dataclasses import dataclass, field
@@ -20,7 +20,9 @@ class ModelConfig:
     def __post_init__(self) -> None:
         """Set API key from environment if not provided."""
         if self.api_key is None:
-            self.api_key = os.getenv("GEMINI_API_KEY") or "AIzaSyDvjiMykEC5qcig0yD60pJg0lVi6akJy1g"
+            self.api_key = os.getenv("GEMINI_API_KEY")
+            if not self.api_key:
+                raise ValueError("GEMINI_API_KEY environment variable is required")
 
 
 @dataclass
@@ -55,7 +57,7 @@ class AppConfig:
     
     # Logging
     log_level: str = "INFO"
-    log_file: Optional[str] = "logs/eastella.log"
+    log_file: Optional[str] = "logs/cassie.log"
     
     # Security
     cors_origins: List[str] = field(default_factory=lambda: ["*"])

@@ -1,0 +1,113 @@
+Question: What is Amortization?
+Answer: A schedule showing how much of each loan payment goes to principal and to interest throughout the life of the loan. Commercial real estate loans generally amortize over a 20- to 30-year period while non-real estate loans tend to amortize over a shorter 3- to 10-year period.
+
+Question: What is Annual Debt Service?
+Answer: The total principal and interest paid each year on a commercial loan.
+
+Question: What is a Basis Point?
+Answer: A unit equal to 1/100 of one percent, used to describe the interest rate on a commercial real estate loan. For example, 350 basis points in interest is the same as 3.50%. Basis points are also used to quantify origination fees on the loan.
+
+Question: Who is a Borrower?
+Answer: A person (or business) that applies for a loan and receives funds. The borrower is responsible for repaying the loan according to the agreed upon loan terms.
+
+Question: What is a Bridge Loan?
+Answer: A short-term loan, usually for six months to three years, that allows a borrower time or temporary financing until obtaining permanent financing. Bridge loans are sometimes used during property renovation or while seeking a long-term commercial tenant.
+
+Question: What are Closing Costs?
+Answer: Fees and expenses associated with the closing of a loan such as origination and documentation fees. For real estate loans, these are fees over and above the price of the property, incurred by the buyer and/or the seller in the property ownership transfer. Closing costs may include title searches, attorney’s fees, survey charges, and deed filing fees.
+
+Question: What is Collateral?
+Answer: An asset, such as real estate, vehicles, cash, and investments, that can be pledged to a lender to secure a loan. If the loan is not repaid, the lender can take possession of the collateral.
+
+Question: What is a Commercial Loan?
+Answer: A loan made for business purposes.
+
+Question: What is a Construction Loan?
+Answer: A short-term, interim loan used to finance the cost of construction. The loan funds are advanced by the lender to the builder in periodic intervals as the work progresses. Payments are billed on an interest-only basis.
+
+Question: What is a Construction-to-Permanent Loan?
+Answer: The same as a construction loan but written for a longer term. Initially written on an interest-only basis, then converted to an amortizing (permanent) loan.
+
+Question: What is a Contingency Reserve?
+Answer: Additional funds set aside in the construction loan budget to be used in the event of cost overruns during a construction or renovation project.
+
+Question: What is Cost Basis?
+Answer: The total cost of a property including purchase price, hard and soft costs, and less depreciation. Upon sale of the asset, the amount due in capital gains is equivalent to the sales price less the cost basis.
+
+Question: What is Debt Service?
+Answer: Periodic payments of principal and interest made on a loan.
+
+Question: What is Default?
+Answer: Failure to repay a loan as promised in accordance with the terms of the promissory note. The point in time that a debt is considered to be in default can vary by the lender and the type of debt and is specified in the loan agreement.
+
+Question: What does Delinquent mean in terms of loans?
+Answer: Failure to make an installment payment when due or to meet other terms of the promissory note.
+
+Question: What is a Demand Loan?
+Answer: A loan written without a specific term with the principal balance due upon demand by the lender.
+
+Question: Who is a Guarantor?
+Answer: An individual or entity that is contractually obligated to make repayment on the loan in addition to the borrower.
+
+Question: What are Hard Costs?
+Answer: Actual expenses for construction and building improvements such as grading, excavation, concrete, framing, electrical, carpentry, roofing, and landscaping.
+
+Question: What is Interest?
+Answer: The sum paid for borrowing money, which covers the lenders’ cost of doing business.
+
+Question: What is an Interest Rate?
+Answer: The sum charged for borrowing money expressed as a percentage.
+
+Question: What is a Late Fee?
+Answer: A fee that may be charged by the lender when a payment is not made on time. The amount of the late fee and when it will be charged is included in the loan agreement.
+
+Question: Who is a Lender?
+Answer: A person or entity such as a bank that is loaning money to the borrower.
+
+Question: What is a Loan Agreement?
+Answer: A legal contract between the borrower and the lender which includes information about the loan amount, payment schedules, interest rate, late charges, what happens in case of default, and other important information.
+
+Question: What is a Loan Origination Fee?
+Answer: A charge that may be collected by the lender and deducted from the loan amount to cover expenses related to the loan, such as underwriting, processing, and administration.
+
+Question: What is a Loan Term?
+Answer: The period of time to maturity of the loan. It can, on occasion, be shorter than the amortization period.
+
+Question: What is the Loan-to-Cost Ratio (LTC)?
+Answer: The construction loan amount in relation to the cost of building the project. The LTC ratio helps lenders assess the risk associated with a project before offering a construction loan. The lower the LTC, the safer the loan is for the bank.
+
+Question: What is the Loan-to-Value Ratio (LTV)?
+Answer: The full amount of money borrowed for the project in relation to the value of the property when completed. The LTV ratio is used in commercial loan underwriting.
+
+Question: What is a Line of Credit?
+Answer: A revolving loan most typically provided for business working capital purposes. It can be written on a demand basis or for a specified term.
+
+Question: What is the Maturity Date?
+Answer: The date that the outstanding loan principal, interest, and fees must be paid in full.
+
+Question: What is the Origination Date?
+Answer: The date a loan takes effect and is funded or disbursed.
+
+Question: What is the Prime Rate?
+Answer: The interest rate that banks charge their best customers when lending them money. The U.S. Prime Rate, as published by The Wall Street Journal, is based on a survey of the prime rates of the 10 largest banks in the United States.
+
+Question: What is Principal?
+Answer: The amount of money that was borrowed, which decreases as the loan is repaid.
+
+Question: What is a Promissory Note?
+Answer: A legal and binding signed contract between the lender and the borrower which states that the borrower will repay the loan as agreed upon in the terms of the contract.
+
+Question: What is a Secured Loan?
+Answer: A loan that has collateral such as property or real estate pledged to it. If the loan enters default, the lender can seize the asset that was attached to the loan.
+
+Question: What are Soft Costs?
+Answer: Construction-related costs such as architect's fees, engineering reports and fees, appraisal fees, municipal government fees, and financial costs such as construction period interest and loan fees.
+
+Question: What is Underwriting?
+Answer: The process of determining if a loan should be made, based on property cash flow, credit, and other factors.
+
+Question: What is an Unsecured Loan?
+Answer: A loan written without a pledge of collateral.
+
+Question: What is a Variable Interest Rate?
+Answer: A financing option where the interest rate on the loan can vary (“adjust”) based on a benchmark rate. The payments on a loan with variable interest rates can increase or decrease over time based on changes in the underlying interest rate. The benchmark rate and frequency of the loan’s rate changes will be specified in the loan agreement.

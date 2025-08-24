@@ -1,5 +1,5 @@
 """
-Chat-related data models for EASTella.
+Chat-related data models for CASSIE.
 """
 
 from dataclasses import dataclass

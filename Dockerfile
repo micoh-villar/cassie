@@ -1,13 +1,12 @@
-FROM python:3.9
-
-RUN useradd -m -u 1000 user
-USER user
-ENV PATH="/home/user/.local/bin:$PATH"
+FROM python:3.9-slim
 
 WORKDIR /app
 
-COPY --chown=user ./requirements.txt requirements.txt
-RUN pip install --no-cache-dir --upgrade -r requirements.txt
+COPY requirements.txt .
+RUN pip install -r requirements.txt
 
-COPY --chown=user . /app
+COPY . .
+
+EXPOSE 7860
+
 CMD ["python", "main.py"]
