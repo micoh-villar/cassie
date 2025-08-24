@@ -1,25 +1,92 @@
 {% extends 'base.html' %}
 {% block title %}
-  Chatbot EASTella
+  Chatbot CASSIE
 {% endblock %}
 {% block content %}
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-image">
+          <img src="{{ url_for('static', filename='images/CASSIEBOT-Wave.png') }}" alt="CASSIE Bot" class="hero-cassie">
+        </div>
+        <div class="hero-text">
+          <h1>Meet CASSIE</h1>
+          <p class="hero-tagline">Your intelligent BPI loan assistant, available 24/7 to help with all your financial needs</p>
+          <button class="cta-button" onclick="document.querySelector('.chatbot-toggler').click()">
+            Chat with Cassie
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <div class="container">
+      <h2 class="section-title">Why Choose CASSIE?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <span class="material-symbols-outlined">schedule</span>
+          </div>
+          <h3>24/7 Support</h3>
+          <p>Get instant assistance anytime, day or night. No more waiting for business hours.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <span class="material-symbols-outlined">account_balance</span>
+          </div>
+          <h3>Loan Expertise</h3>
+          <p>Specialized knowledge in BPI loans, terms, and financial guidance at your fingertips.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <span class="material-symbols-outlined">security</span>
+          </div>
+          <h3>Secure & Private</h3>
+          <p>Bank-level security ensures your financial information stays confidential and protected.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <span class="material-symbols-outlined">touch_app</span>
+          </div>
+          <h3>Easy Navigation</h3>
+          <p>Simple, intuitive interface that makes getting help as easy as having a conversation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <section class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <p>Your trusted AI assistant for seamless banking</p>
+      </div>
+    </div>
+  </section>
+
   <button class="chatbot-toggler">
     <span class="material-symbols-outlined">mode_comment</span>
     <span class="material-symbols-outlined">close</span>
   </button>
   <div class="chatbot">
     <header>
-        <h2>EASTella</h2>
+        <h2>CASSIE</h2>
         <span class="Close-btn material-symbols-outlined">close</span>
     </header>
     <ul class="chatbox">
         <li class="chat incoming">
             <span class="material-symbols-outlined">smart_toy</span>
-            <p>Hi there <br> How can I help you today?</p>
+            <p>Hi there! I'm CASSIE, your BPI loan assistant. How can I help you with your loan queries today?</p>
         </li>
     </ul>
     <div class="chat-input">
-        <textarea placeholder="Enter a message..." required></textarea>
+        <textarea placeholder="Ask me about BPI loans..." required></textarea>
         <span id="send-btn" class="material-symbols-outlined">send</span>
     </div>
   </div>

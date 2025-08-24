@@ -62,10 +62,10 @@ def extract_keywords(text: str, max_keywords: int = 10) -> List[str]:
     # Simple scoring: combine frequency with word length
     scored_words = []
     for word, freq in word_freq.items():
-        # Boost longer words and university-related terms
+        # Boost longer words and loan-related terms
         length_bonus = min(len(word) / 10, 1.0)
-        university_bonus = 1.5 if is_university_term(word) else 1.0
-        score = freq * length_bonus * university_bonus
+        loan_bonus = 1.5 if is_loan_term(word) else 1.0
+        score = freq * length_bonus * loan_bonus
         scored_words.append((word, score))
     
     # Sort by score and return top keywords
@@ -108,23 +108,29 @@ def expand_query(query: str) -> List[str]:
     Returns:
         List of expanded query terms
     """
-    # University domain synonyms
+    # BPI loan domain synonyms
     synonyms = {
-        'college': ['university', 'school', 'institution'],
-        'university': ['college', 'school', 'institution'],
-        'student': ['pupil', 'learner', 'enrollee'],
-        'professor': ['teacher', 'instructor', 'faculty'],
-        'course': ['subject', 'class', 'program'],
-        'degree': ['diploma', 'certification', 'qualification'],
-        'campus': ['grounds', 'facility', 'location'],
-        'dean': ['head', 'director', 'administrator'],
-        'library': ['resource center', 'study hall', 'archive'],
-        'dormitory': ['residence', 'housing', 'accommodation'],
-        'tuition': ['fee', 'cost', 'payment'],
-        'scholarship': ['grant', 'financial aid', 'funding'],
-        'enrollment': ['registration', 'admission', 'signup'],
-        'semester': ['term', 'period', 'session'],
-        'schedule': ['timetable', 'calendar', 'timing']
+        'loan': ['credit', 'financing', 'advance', 'mortgage'],
+        'credit': ['loan', 'financing', 'advance', 'borrowing'],
+        'mortgage': ['home loan', 'housing loan', 'property loan'],
+        'personal loan': ['personal credit', 'unsecured loan', 'consumer loan'],
+        'business loan': ['commercial loan', 'business credit', 'enterprise financing'],
+        'car loan': ['auto loan', 'vehicle financing', 'car financing'],
+        'interest rate': ['rate', 'apr', 'annual percentage rate', 'cost of borrowing'],
+        'requirements': ['criteria', 'qualifications', 'eligibility', 'conditions'],
+        'application': ['request', 'submission', 'form', 'process'],
+        'approval': ['acceptance', 'authorization', 'clearance', 'consent'],
+        'documents': ['papers', 'requirements', 'supporting documents', 'proof'],
+        'collateral': ['security', 'guarantee', 'pledge', 'asset'],
+        'down payment': ['initial payment', 'deposit', 'advance payment'],
+        'monthly payment': ['installment', 'monthly installment', 'payment'],
+        'term': ['duration', 'period', 'length', 'tenure'],
+        'amount': ['sum', 'total', 'figure', 'value'],
+        'eligibility': ['qualification', 'requirements', 'criteria', 'conditions'],
+        'income': ['earnings', 'salary', 'wages', 'revenue'],
+        'employment': ['job', 'work', 'occupation', 'position'],
+        'credit score': ['credit rating', 'credit history', 'credit standing'],
+        'debt ratio': ['debt-to-income ratio', 'debt burden', 'financial ratio']
     }
     
     expanded_terms = []
@@ -236,17 +242,18 @@ def get_stopwords() -> Set[str]:
     }
 
 
-def is_university_term(word: str) -> bool:
-    """Check if a word is related to university/education domain."""
-    university_terms = {
-        'university', 'college', 'campus', 'dean', 'professor', 'student',
-        'faculty', 'department', 'course', 'program', 'degree', 'diploma',
-        'enrollment', 'admission', 'scholarship', 'tuition', 'library',
-        'dormitory', 'semester', 'academic', 'education', 'learning',
-        'teaching', 'research', 'graduate', 'undergraduate', 'bachelor',
-        'master', 'doctorate', 'phd', 'exam', 'test', 'grade', 'gpa',
-        'credit', 'prerequisite', 'curriculum', 'syllabus', 'lecture',
-        'seminar', 'laboratory', 'thesis', 'dissertation', 'alumni',
-        'registrar', 'counselor', 'advisor', 'transcript', 'schedule'
+def is_loan_term(word: str) -> bool:
+    """Check if a word is related to BPI loan/financial domain."""
+    loan_terms = {
+        'loan', 'credit', 'mortgage', 'personal', 'business', 'car', 'auto',
+        'interest', 'rate', 'apr', 'requirements', 'application', 'approval',
+        'documents', 'collateral', 'down payment', 'monthly', 'payment',
+        'term', 'amount', 'eligibility', 'income', 'employment', 'credit score',
+        'debt', 'ratio', 'financing', 'advance', 'borrowing', 'security',
+        'guarantee', 'pledge', 'asset', 'installment', 'duration', 'period',
+        'qualification', 'criteria', 'conditions', 'earnings', 'salary',
+        'wages', 'revenue', 'job', 'work', 'occupation', 'position',
+        'rating', 'history', 'standing', 'burden', 'financial', 'consumer',
+        'commercial', 'enterprise', 'vehicle', 'property', 'housing', 'home'
     }
-    return word.lower() in university_terms
+    return word.lower() in loan_terms

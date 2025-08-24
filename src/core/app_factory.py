@@ -1,5 +1,5 @@
 """
-Flask application factory for EASTella.
+Flask application factory for CASSIE.
 """
 
 import os
@@ -59,7 +59,7 @@ def create_app(config: AppConfig = None) -> tuple[Flask, ChatEngine]:
     chat_engine = ChatEngine(config)
     
     # Store config and engine in app context
-    app.config['EASTELLA_CONFIG'] = config
+    app.config['CASSIE_CONFIG'] = config
     app.config['CHAT_ENGINE'] = chat_engine
     
     # Register blueprints
@@ -140,18 +140,18 @@ def _register_request_handlers(app: Flask) -> None:
     def before_request():
         """Execute before each request."""
         # Initialize services on first request if not already done
-        if not hasattr(app, '_eastella_initialized'):
+        if not hasattr(app, '_cassie_initialized'):
             logger = logging.getLogger(__name__)
             chat_engine = app.config['CHAT_ENGINE']
             
             try:
                 if not chat_engine.initialize():
-                    logger.error("Failed to initialize chat engine")
+                    logger.error("Failed to initialize CASSIE chat engine")
                 else:
-                    logger.info("Chat engine initialized successfully")
-                    app._eastella_initialized = True
+                    logger.info("CASSIE chat engine initialized successfully")
+                    app._cassie_initialized = True
             except Exception as e:
-                logger.error(f"Error initializing chat engine: {e}")
+                logger.error(f"Error initializing CASSIE chat engine: {e}")
         
         # Add any other pre-request logic here
         pass

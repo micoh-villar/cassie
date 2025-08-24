@@ -9,7 +9,7 @@ from typing import List, Dict, Any, Optional, Tuple
 import logging
 from pathlib import Path
 
-from langchain.document_loaders import PyPDFDirectoryLoader, TextLoader
+from langchain_community.document_loaders import TextLoader
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 from langchain.schema import Document
 
@@ -56,10 +56,6 @@ class DocumentService:
         all_chunks = []
         
         with PerformanceLogger(logger, f"Loading documents from {directory_path}"):
-            # Load PDF files
-            pdf_chunks = self._load_pdf_documents(directory_path)
-            all_chunks.extend(pdf_chunks)
-            
             # Load text files
             text_chunks = self._load_text_documents(directory_path)
             all_chunks.extend(text_chunks)
@@ -67,32 +63,13 @@ class DocumentService:
             # Load structured Q&A files
             qa_chunks = self._load_qa_documents(directory_path)
             all_chunks.extend(qa_chunks)
+            
+            # Load Q&A content from text files (extract Q&A patterns)
+            text_qa_chunks = self._extract_qa_from_text_files(directory_path)
+            all_chunks.extend(text_qa_chunks)
         
         logger.info(f"Loaded {len(all_chunks)} document chunks from {directory_path}")
         return all_chunks
-    
-    def _load_pdf_documents(self, directory_path: str) -> List[DocumentChunk]:
-        """Load and process PDF documents."""
-        chunks = []
-        
-        try:
-            pdf_files = list_files_with_extension(directory_path, "pdf")
-            
-            if not pdf_files:
-                logger.info("No PDF files found")
-                return chunks
-            
-            loader = PyPDFDirectoryLoader(directory_path)
-            documents = loader.load()
-            
-            for doc in documents:
-                doc_chunks = self._process_document(doc, "pdf")
-                chunks.extend(doc_chunks)
-                
-        except Exception as e:
-            logger.error(f"Failed to load PDF documents: {e}")
-        
-        return chunks
     
     def _load_text_documents(self, directory_path: str) -> List[DocumentChunk]:
         """Load and process text documents."""
@@ -114,6 +91,8 @@ class DocumentService:
                     
                     doc_chunks = self._process_document(doc, "txt")
                     chunks.extend(doc_chunks)
+                    
+                    logger.info(f"Processed text file: {os.path.basename(file_path)}")
                     
                 except Exception as e:
                     logger.error(f"Failed to load text file {file_path}: {e}")
@@ -155,7 +134,7 @@ class DocumentService:
                 )
                 chunks.append(chunk)
             
-            logger.info(f"Loaded {len(qa_pairs)} Q&A pairs")
+            logger.info(f"Loaded {len(qa_pairs)} Q&A pairs from source.txt")
             
         except Exception as e:
             logger.error(f"Failed to load Q&A documents: {e}")
@@ -204,6 +183,151 @@ class DocumentService:
         
         return qa_pairs
     
+    def _extract_qa_from_text_files(self, directory_path: str) -> List[DocumentChunk]:
+        """Extract Q&A patterns from text file content."""
+        chunks = []
+        
+        try:
+            text_files = list_files_with_extension(directory_path, "txt")
+            
+            for text_file in text_files:
+                try:
+                    with open(text_file, 'r', encoding='utf-8') as f:
+                        content = f.read()
+                    
+                    # Look for Q&A patterns in the content
+                    qa_pairs = self._extract_qa_patterns(content)
+                    
+                    total_qa_pairs = len(qa_pairs)
+                    if total_qa_pairs > 0:
+                        logger.info(f"Extracted {total_qa_pairs} Q&A pairs from {os.path.basename(text_file)}")
+                        
+                        for i, (question, answer) in enumerate(qa_pairs):
+                            chunk = DocumentChunk(
+                                content=f"Question: {question}\nAnswer: {answer}",
+                                source=os.path.basename(text_file),
+                                chunk_id=f"txt_qa_{os.path.basename(text_file)}_{i}",
+                                metadata={
+                                    "type": "qa_pair",
+                                    "question": question,
+                                    "answer": answer,
+                                    "file_type": "txt_qa",
+                                    "source_file": os.path.basename(text_file)
+                                }
+                            )
+                            chunks.append(chunk)
+                    else:
+                        logger.warning(f"No Q&A pairs found in {os.path.basename(text_file)}")
+                        
+                except Exception as e:
+                    logger.error(f"Failed to extract Q&A from text file {text_file}: {e}")
+                    continue
+                    
+        except Exception as e:
+            logger.error(f"Failed to extract Q&A from text files: {e}")
+        
+        return chunks
+    
+    def _extract_qa_patterns(self, content: str) -> List[Tuple[str, str]]:
+        """
+        Extract Q&A patterns from text content.
+        
+        Args:
+            content: Text content to analyze
+            
+        Returns:
+            List of (question, answer) tuples
+        """
+        qa_pairs = []
+        
+        # Split by lines and look for Question/Answer patterns
+        lines = content.strip().split('\n')
+        current_question = None
+        current_answer = None
+        
+        for line in lines:
+            line = line.strip()
+            
+            # Look for question patterns (case-insensitive, more flexible)
+            if (line.lower().startswith(("question:", "q:", "q.", "question", "q ")) or 
+                line.lower().startswith(("what", "how", "when", "where", "who", "why", "which"))):
+                
+                # Save previous pair if exists
+                if current_question and current_answer:
+                    qa_pairs.append((current_question, current_answer))
+                
+                # Start new question - extract everything after the pattern
+                if ':' in line:
+                    current_question = line.split(':', 1)[1].strip()
+                elif '.' in line:
+                    current_question = line.split('.', 1)[1].strip()
+                elif line.lower().startswith(("question", "q ")):
+                    current_question = line[len("question"):].strip() if line.lower().startswith("question") else line[1:].strip()
+                else:
+                    # For questions that start with question words, use the whole line
+                    current_question = line
+                current_answer = None
+                
+            elif (line.lower().startswith(("answer:", "a:", "a.", "answer", "a ")) or 
+                  (current_question and not current_answer and len(line) > 10)):
+                
+                # If we have a question but no answer yet, and this line looks like an answer
+                if line.lower().startswith(("answer:", "a:", "a.", "answer", "a ")):
+                    # Extract everything after the pattern
+                    if ':' in line:
+                        current_answer = line.split(':', 1)[1].strip()
+                    elif '.' in line:
+                        current_answer = line.split('.', 1)[1].strip()
+                    elif line.lower().startswith("answer"):
+                        current_answer = line[len("answer"):].strip()
+                    else:
+                        current_answer = line[1:].strip()  # Remove A or a
+                else:
+                    # This line might be the answer to the current question
+                    current_answer = line
+                
+            elif current_answer and line:
+                # Continue answer on next line
+                current_answer += " " + line
+        
+        # Add last pair
+        if current_question and current_answer:
+            qa_pairs.append((current_question, current_answer))
+        
+        return qa_pairs
+    
+    def debug_qa_extraction(self, content: str, max_lines: int = 50) -> None:
+        """
+        Debug Q&A extraction by showing the content being processed.
+        
+        Args:
+            content: Content to debug
+            max_lines: Maximum lines to show
+        """
+        logger.info("=== DEBUG: Q&A Extraction ===")
+        logger.info(f"Content length: {len(content)} characters")
+        
+        lines = content.strip().split('\n')
+        logger.info(f"Total lines: {len(lines)}")
+        
+        # Show first few lines
+        logger.info("First few lines:")
+        for i, line in enumerate(lines[:max_lines]):
+            line_stripped = line.strip()
+            if line_stripped:
+                logger.info(f"Line {i+1}: '{line_stripped}'")
+        
+        # Look for Q&A patterns
+        qa_pairs = self._extract_qa_patterns(content)
+        logger.info(f"Extracted {len(qa_pairs)} Q&A pairs")
+        
+        for i, (question, answer) in enumerate(qa_pairs[:3]):  # Show first 3
+            logger.info(f"Q&A {i+1}:")
+            logger.info(f"  Q: '{question}'")
+            logger.info(f"  A: '{answer}'")
+        
+        logger.info("=== END DEBUG ===")
+    
     def _process_document(self, document: Document, file_type: str) -> List[DocumentChunk]:
         """
         Process a single document into chunks.
@@ -232,17 +356,23 @@ class DocumentService:
             )
             
             for chunk_data in text_chunks:
+                # Ensure all required keys are present
+                chunk_id = chunk_data.get('chunk_id', f"{file_type}_{len(chunks)}")
+                start_pos = chunk_data.get('start', 0)
+                end_pos = chunk_data.get('end', len(chunk_data.get('content', '')))
+                chunk_length = chunk_data.get('length', len(chunk_data.get('content', '')))
+                
                 chunk = DocumentChunk(
                     content=chunk_data['content'],
                     source=document.metadata.get('source', 'unknown'),
                     page_number=document.metadata.get('page', None),
-                    chunk_id=f"{file_type}_{chunk_data['chunk_id']}",
+                    chunk_id=chunk_id,
                     metadata={
                         **document.metadata,
                         'file_type': file_type,
-                        'chunk_start': chunk_data['start'],
-                        'chunk_end': chunk_data['end'],
-                        'chunk_length': chunk_data['length']
+                        'chunk_start': start_pos,
+                        'chunk_end': end_pos,
+                        'chunk_length': chunk_length
                     }
                 )
                 chunks.append(chunk)
@@ -295,6 +425,54 @@ class DocumentService:
             
         except Exception as e:
             logger.error(f"Failed to save processed documents: {e}")
+            return False
+    
+    def save_processed_documents_with_times(
+        self,
+        chunks: List[DocumentChunk],
+        output_path: str,
+        document_times: Dict[str, float]
+    ) -> bool:
+        """
+        Save processed document chunks to file with document modification times.
+        
+        Args:
+            chunks: List of document chunks to save
+            output_path: Path to save the processed documents
+            document_times: Dictionary mapping document paths to modification times
+            
+        Returns:
+            True if saved successfully
+        """
+        try:
+            ensure_directory_exists(os.path.dirname(output_path))
+            
+            # Convert chunks to serializable format
+            chunks_data = []
+            for chunk in chunks:
+                chunk_dict = {
+                    'content': chunk.content,
+                    'source': chunk.source,
+                    'page_number': chunk.page_number,
+                    'chunk_id': chunk.chunk_id,
+                    'metadata': chunk.metadata,
+                    'score': chunk.score
+                }
+                chunks_data.append(chunk_dict)
+            
+            with open(output_path, 'w', encoding='utf-8') as f:
+                json.dump({
+                    'chunks': chunks_data,
+                    'total_chunks': len(chunks),
+                    'processing_timestamp': time.time(),
+                    'document_times': document_times
+                }, f, indent=2, ensure_ascii=False)
+            
+            logger.info(f"Saved {len(chunks)} chunks with document times to {output_path}")
+            return True
+            
+        except Exception as e:
+            logger.error(f"Failed to save processed documents with times: {e}")
             return False
     
     def load_processed_documents(self, input_path: str) -> List[DocumentChunk]:

@@ -1,5 +1,5 @@
 """
-Web routes for EASTella (HTML pages).
+Web routes for CASSIE (HTML pages).
 """
 
 from flask import Blueprint, render_template, current_app
@@ -18,7 +18,7 @@ def home():
     Render the main chat interface.
     """
     try:
-        config = current_app.config['EASTELLA_CONFIG']
+        config = current_app.config['CASSIE_CONFIG']
         
         # Get basic statistics for the page
         chat_engine = current_app.config['CHAT_ENGINE']
@@ -26,8 +26,8 @@ def home():
         
         # Extract relevant info for the template
         context = {
-            'app_name': 'EASTella',
-            'university_name': 'University of the East',
+            'app_name': 'CASSIE',
+            'service_name': 'BPI Loan Assistant',
             'total_documents': stats.get('rag_stats', {}).get('document_stats', {}).get('total_chunks', 0),
             'sessions_enabled': config.enable_session_management,
             'version': '2.0.0'
@@ -61,7 +61,7 @@ def health_page():
 @web_bp.route('/about')
 def about():
     """
-    Render an about page with information about EASTella.
+    Render an about page with information about CASSIE.
     """
     return render_template('about.html')
 

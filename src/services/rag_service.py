@@ -1,22 +1,24 @@
 """
-Enhanced RAG (Retrieval-Augmented Generation) service.
+RAG (Retrieval-Augmented Generation) service for CASSIE.
 """
 
 import os
+import json
 import time
 import numpy as np
 from typing import List, Dict, Any, Optional, Tuple
 import logging
+from pathlib import Path
 
 from langchain_huggingface import HuggingFaceEmbeddings
-from langchain.vectorstores import FAISS
+from langchain_community.vectorstores import FAISS
 from langchain.schema import Document
 
 from ..models.chat_models import DocumentChunk, QueryResult
 from ..models.config_models import RAGConfig
 from ..services.document_service import DocumentService
 from ..utils.text_processing import expand_query, extract_keywords, calculate_similarity
-from ..utils.file_utils import ensure_directory_exists
+from ..utils.file_utils import ensure_directory_exists, list_files_with_extension
 from ..utils.logging_utils import PerformanceLogger
 
 logger = logging.getLogger(__name__)
@@ -67,11 +69,13 @@ class RAGService:
                 # Initialize embeddings
                 self._initialize_embeddings()
                 
-                # Load or build vector store
-                if not force_rebuild and self._load_existing_vector_store():
+                # Check if we need to rebuild (new documents or force rebuild)
+                should_rebuild = force_rebuild or self._should_rebuild_index()
+                
+                if not should_rebuild and self._load_existing_vector_store():
                     logger.info("Loaded existing vector store")
                 else:
-                    logger.info("Building new vector store")
+                    logger.info("Building new vector store (documents changed or force rebuild)")
                     self._build_vector_store()
                 
                 logger.info(f"RAG service initialized with {len(self.document_chunks)} chunks")
@@ -172,9 +176,18 @@ class RAGService:
             # Save FAISS index
             self.vector_store.save_local(self.config.vector_store_path)
             
-            # Save document chunks
+            # Save document chunks with modification times
             chunks_file = os.path.join(self.config.vector_store_path, "chunks.json")
-            self.document_service.save_processed_documents(self.document_chunks, chunks_file)
+            
+            # Get current document modification times
+            doc_times = self._get_document_modification_times()
+            
+            # Save chunks with document times
+            self.document_service.save_processed_documents_with_times(
+                self.document_chunks, 
+                chunks_file, 
+                doc_times
+            )
             
             logger.info(f"Saved vector store to {self.config.vector_store_path}")
             
@@ -229,11 +242,20 @@ class RAGService:
                     k=min(k * 2, 20)  # Get more candidates for reranking
                 )
                 
-                # Step 3: Filter by similarity threshold
-                filtered_results = [
-                    (doc, score) for doc, score in raw_results
-                    if score >= self.config.similarity_threshold
-                ]
+                # Step 3: Filter by similarity threshold and handle FAISS results
+                filtered_results = []
+                for doc, score in raw_results:
+                    # FAISS returns similarity scores (higher = more similar)
+                    # Convert to distance score (lower = more similar) for consistency
+                    if isinstance(score, (int, float, np.floating, np.integer)):
+                        # Normalize score to 0-1 range where 1 is most similar
+                        normalized_score = max(0.0, min(1.0, float(score)))
+                        if normalized_score >= self.config.similarity_threshold:
+                            filtered_results.append((doc, normalized_score))
+                    else:
+                        # Handle unexpected score format
+                        logger.warning(f"Unexpected score format: {type(score)} - {score}")
+                        filtered_results.append((doc, 0.5))  # Default score
                 
                 # Step 4: Convert to DocumentChunk objects
                 chunks = []
@@ -394,7 +416,7 @@ class RAGService:
             
             # Add source information for Q&A pairs
             if chunk.metadata and chunk.metadata.get('type') == 'qa_pair':
-                chunk_text = f"[University Information] {chunk_text}"
+                chunk_text = f"[BPI Loan Information] {chunk_text}"
             
             # Check if adding this chunk would exceed max length
             if current_length + len(chunk_text) > max_length and context_parts:
@@ -471,3 +493,110 @@ class RAGService:
                 "status": "unhealthy",
                 "error": str(e)
             }
+
+    def _should_rebuild_index(self) -> bool:
+        """
+        Check if the index should be rebuilt due to document changes.
+        
+        Returns:
+            True if rebuild is needed
+        """
+        try:
+            # Check if vector store exists
+            if not os.path.exists(self.config.vector_store_path):
+                logger.info("Vector store does not exist, rebuild needed")
+                return True
+            
+            # Check if chunks file exists
+            chunks_file = os.path.join(self.config.vector_store_path, "chunks.json")
+            if not os.path.exists(chunks_file):
+                logger.info("Chunks file does not exist, rebuild needed")
+                return True
+            
+            # Check document modification times
+            current_docs = self._get_document_modification_times()
+            stored_docs = self._get_stored_document_info()
+            
+            if not stored_docs:
+                logger.info("No stored document info, rebuild needed")
+                return True
+            
+            # Check if any documents have changed
+            for doc_path, mod_time in current_docs.items():
+                if doc_path not in stored_docs or stored_docs[doc_path] != mod_time:
+                    logger.info(f"Document {doc_path} has changed, rebuild needed")
+                    return True
+            
+            logger.info("All documents are up to date, no rebuild needed")
+            return False
+            
+        except Exception as e:
+            logger.warning(f"Error checking if rebuild needed: {e}, will rebuild")
+            return True
+    
+    def _get_document_modification_times(self) -> Dict[str, float]:
+        """Get modification times for all documents in the documents directory."""
+        doc_times = {}
+        
+        try:
+            if not os.path.exists(self.documents_path):
+                return doc_times
+            
+            # Check text files
+            text_files = list_files_with_extension(self.documents_path, "txt")
+            for text_file in text_files:
+                doc_times[text_file] = os.path.getmtime(text_file)
+            
+            # Check docx files (if you have them)
+            docx_files = list_files_with_extension(self.documents_path, "docx")
+            for docx_file in docx_files:
+                doc_times[docx_file] = os.path.getmtime(docx_file)
+            
+            logger.debug(f"Found {len(doc_times)} documents with modification times")
+            
+        except Exception as e:
+            logger.error(f"Error getting document modification times: {e}")
+        
+        return doc_times
+    
+    def _get_stored_document_info(self) -> Dict[str, float]:
+        """Get stored document modification times from the vector store."""
+        try:
+            chunks_file = os.path.join(self.config.vector_store_path, "chunks.json")
+            if not os.path.exists(chunks_file):
+                return {}
+            
+            with open(chunks_file, 'r', encoding='utf-8') as f:
+                data = json.load(f)
+            
+            return data.get('document_times', {})
+            
+        except Exception as e:
+            logger.error(f"Error getting stored document info: {e}")
+            return {}
+
+    def force_rebuild_index(self) -> bool:
+        """
+        Force rebuild the entire index by clearing existing data.
+        
+        Returns:
+            True if successful
+        """
+        try:
+            logger.info("Force rebuilding RAG index...")
+            
+            # Clear existing vector store
+            if os.path.exists(self.config.vector_store_path):
+                import shutil
+                shutil.rmtree(self.config.vector_store_path)
+                logger.info("Cleared existing vector store")
+            
+            # Clear document chunks
+            self.document_chunks = []
+            
+            # Rebuild
+            return self.initialize(force_rebuild=True)
+            
+        except Exception as e:
+            logger.error(f"Failed to force rebuild index: {e}")
+            return False

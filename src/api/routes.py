@@ -1,5 +1,5 @@
 """
-API routes for EASTella chat functionality.
+API routes for CASSIE chat functionality.
 """
 
 import time
