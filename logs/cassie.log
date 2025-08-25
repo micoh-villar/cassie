@@ -4187,3 +4187,302 @@ ValueError: Google Gemini API key is required
 2025-08-24 23:08:31,312 - werkzeug - INFO - _internal.py:97 - 127.0.0.1 - - [24/Aug/2025 23:08:31] "[36mGET /static/images/CASSIEBOT-Wave.png HTTP/1.1[0m" 304 -
 2025-08-24 23:08:31,347 - werkzeug - INFO - _internal.py:97 - 127.0.0.1 - - [24/Aug/2025 23:08:31] "GET /static/styles/style.css HTTP/1.1" 200 -
 2025-08-24 23:08:31,362 - werkzeug - INFO - _internal.py:97 - 127.0.0.1 - - [24/Aug/2025 23:08:31] "[36mGET /static/scripts/script.js HTTP/1.1[0m" 304 -
+2025-08-25 02:11:43,986 - src.services.llm_service - INFO - llm_service.py:58 - Initialized Gemini model: gemini-1.5-flash
+2025-08-25 02:11:43,986 - src.services.session_service - INFO - session_service.py:243 - Started session cleanup thread
+2025-08-25 02:11:43,995 - src.core.app_factory - INFO - app_factory.py:78 - Flask application created successfully
+2025-08-25 02:11:43,995 - __main__ - INFO - main.py:52 - Initializing CASSIE chat engine...
+2025-08-25 02:11:43,995 - src.core.chat_engine - INFO - chat_engine.py:63 - Initializing CASSIE chat engine...
+2025-08-25 02:11:50,027 - sentence_transformers.SentenceTransformer - INFO - SentenceTransformer.py:227 - Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2025-08-25 02:11:54,201 - src.services.rag_service - INFO - rag_service.py:96 - Initialized embeddings with model: sentence-transformers/all-MiniLM-L6-v2
+2025-08-25 02:11:54,201 - src.services.rag_service - INFO - rag_service.py:78 - Building new vector store (documents changed or force rebuild)
+2025-08-25 02:11:54,239 - src.services.document_service - INFO - document_service.py:95 - Processed text file: BPI-LOAN_Intelligence.txt
+2025-08-25 02:11:54,243 - src.services.document_service - INFO - document_service.py:95 - Processed text file: LOAN-TERMS_Intelligence.txt
+2025-08-25 02:11:54,243 - src.services.document_service - INFO - document_service.py:113 - No Q&A source file found
+2025-08-25 02:11:54,251 - src.services.document_service - INFO - document_service.py:203 - Extracted 134 Q&A pairs from BPI-LOAN_Intelligence.txt
+2025-08-25 02:11:54,256 - src.services.document_service - INFO - document_service.py:203 - Extracted 38 Q&A pairs from LOAN-TERMS_Intelligence.txt
+2025-08-25 02:11:54,257 - src.services.document_service - INFO - logging_utils.py:93 - Operation 'Loading documents from documents' completed in 41.13ms
+2025-08-25 02:11:54,257 - src.services.document_service - INFO - document_service.py:71 - Loaded 586 document chunks from documents
+2025-08-25 02:11:57,444 - faiss.loader - INFO - loader.py:131 - Loading faiss with AVX2 support.
+2025-08-25 02:11:57,470 - faiss.loader - INFO - loader.py:133 - Successfully loaded faiss with AVX2 support.
+2025-08-25 02:11:57,503 - src.services.rag_service - INFO - logging_utils.py:93 - Operation 'Vector store creation' completed in 3239.66ms
+2025-08-25 02:11:57,539 - src.services.document_service - INFO - document_service.py:471 - Saved 586 chunks with document times to data/vector_store\chunks.json
+2025-08-25 02:11:57,544 - src.services.rag_service - INFO - rag_service.py:192 - Saved vector store to data/vector_store
+2025-08-25 02:11:57,545 - src.services.rag_service - INFO - rag_service.py:135 - Built vector store with 586 documents
+2025-08-25 02:11:57,545 - src.services.rag_service - INFO - rag_service.py:81 - RAG service initialized with 586 chunks
+2025-08-25 02:11:57,545 - src.services.rag_service - INFO - logging_utils.py:93 - Operation 'RAG service initialization' completed in 13550.58ms
+2025-08-25 02:11:57,545 - src.core.chat_engine - INFO - chat_engine.py:70 - CASSIE chat engine initialized successfully
+2025-08-25 02:11:57,545 - __main__ - INFO - main.py:62 - CASSIE server starting on 0.0.0.0:7860
+2025-08-25 02:11:57,545 - __main__ - INFO - main.py:63 - Debug mode: True
+2025-08-25 02:11:57,587 - werkzeug - INFO - _internal.py:97 - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:7860
+ * Running on http://192.168.48.78:7860
+2025-08-25 02:11:57,589 - werkzeug - INFO - _internal.py:97 - [33mPress CTRL+C to quit[0m
+2025-08-25 02:11:57,591 - werkzeug - INFO - _internal.py:97 -  * Restarting with stat
+2025-08-25 02:11:59,675 - src.services.llm_service - INFO - llm_service.py:58 - Initialized Gemini model: gemini-1.5-flash
+2025-08-25 02:11:59,675 - src.services.session_service - INFO - session_service.py:243 - Started session cleanup thread
+2025-08-25 02:11:59,681 - src.core.app_factory - INFO - app_factory.py:78 - Flask application created successfully
+2025-08-25 02:11:59,681 - __main__ - INFO - main.py:52 - Initializing CASSIE chat engine...
+2025-08-25 02:11:59,681 - src.core.chat_engine - INFO - chat_engine.py:63 - Initializing CASSIE chat engine...
+2025-08-25 02:12:06,203 - sentence_transformers.SentenceTransformer - INFO - SentenceTransformer.py:227 - Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2025-08-25 02:12:09,983 - src.services.rag_service - INFO - rag_service.py:96 - Initialized embeddings with model: sentence-transformers/all-MiniLM-L6-v2
+2025-08-25 02:12:09,983 - src.services.rag_service - INFO - rag_service.py:78 - Building new vector store (documents changed or force rebuild)
+2025-08-25 02:12:10,048 - src.services.document_service - INFO - document_service.py:95 - Processed text file: BPI-LOAN_Intelligence.txt
+2025-08-25 02:12:10,052 - src.services.document_service - INFO - document_service.py:95 - Processed text file: LOAN-TERMS_Intelligence.txt
+2025-08-25 02:12:10,052 - src.services.document_service - INFO - document_service.py:113 - No Q&A source file found
+2025-08-25 02:12:10,058 - src.services.document_service - INFO - document_service.py:203 - Extracted 134 Q&A pairs from BPI-LOAN_Intelligence.txt
+2025-08-25 02:12:10,060 - src.services.document_service - INFO - document_service.py:203 - Extracted 38 Q&A pairs from LOAN-TERMS_Intelligence.txt
+2025-08-25 02:12:10,061 - src.services.document_service - INFO - logging_utils.py:93 - Operation 'Loading documents from documents' completed in 78.48ms
+2025-08-25 02:12:10,061 - src.services.document_service - INFO - document_service.py:71 - Loaded 586 document chunks from documents
+2025-08-25 02:12:13,752 - faiss.loader - INFO - loader.py:131 - Loading faiss with AVX2 support.
+2025-08-25 02:12:13,777 - faiss.loader - INFO - loader.py:133 - Successfully loaded faiss with AVX2 support.
+2025-08-25 02:12:13,820 - src.services.rag_service - INFO - logging_utils.py:93 - Operation 'Vector store creation' completed in 3749.70ms
+2025-08-25 02:12:13,848 - src.services.document_service - INFO - document_service.py:471 - Saved 586 chunks with document times to data/vector_store\chunks.json
+2025-08-25 02:12:13,848 - src.services.rag_service - INFO - rag_service.py:192 - Saved vector store to data/vector_store
+2025-08-25 02:12:13,858 - src.services.rag_service - INFO - rag_service.py:135 - Built vector store with 586 documents
+2025-08-25 02:12:13,858 - src.services.rag_service - INFO - rag_service.py:81 - RAG service initialized with 586 chunks
+2025-08-25 02:12:13,858 - src.services.rag_service - INFO - logging_utils.py:93 - Operation 'RAG service initialization' completed in 14176.88ms
+2025-08-25 02:12:13,858 - src.core.chat_engine - INFO - chat_engine.py:70 - CASSIE chat engine initialized successfully
+2025-08-25 02:12:13,858 - __main__ - INFO - main.py:62 - CASSIE server starting on 0.0.0.0:7860
+2025-08-25 02:12:13,860 - __main__ - INFO - main.py:63 - Debug mode: True
+2025-08-25 02:12:13,865 - werkzeug - WARNING - _internal.py:97 -  * Debugger is active!
+2025-08-25 02:12:13,884 - werkzeug - INFO - _internal.py:97 -  * Debugger PIN: 340-619-253
+2025-08-25 02:12:13,913 - src.core.chat_engine - INFO - chat_engine.py:63 - Initializing CASSIE chat engine...
+2025-08-25 02:12:13,915 - sentence_transformers.SentenceTransformer - INFO - SentenceTransformer.py:227 - Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2025-08-25 02:12:17,682 - src.services.rag_service - INFO - rag_service.py:96 - Initialized embeddings with model: sentence-transformers/all-MiniLM-L6-v2
+2025-08-25 02:12:17,698 - src.services.rag_service - INFO - rag_service.py:530 - All documents are up to date, no rebuild needed
+2025-08-25 02:12:17,764 - src.services.document_service - INFO - document_service.py:509 - Loaded 586 processed chunks from data/vector_store\chunks.json
+2025-08-25 02:12:17,764 - src.services.rag_service - INFO - rag_service.py:76 - Loaded existing vector store
+2025-08-25 02:12:17,764 - src.services.rag_service - INFO - rag_service.py:81 - RAG service initialized with 586 chunks
+2025-08-25 02:12:17,764 - src.services.rag_service - INFO - logging_utils.py:93 - Operation 'RAG service initialization' completed in 3851.22ms
+2025-08-25 02:12:17,764 - src.core.chat_engine - INFO - chat_engine.py:70 - CASSIE chat engine initialized successfully
+2025-08-25 02:12:17,764 - src.core.app_factory - INFO - app_factory.py:151 - CASSIE chat engine initialized successfully
+2025-08-25 02:12:17,789 - werkzeug - INFO - _internal.py:97 - 127.0.0.1 - - [25/Aug/2025 02:12:17] "GET / HTTP/1.1" 200 -
+2025-08-25 02:12:17,873 - werkzeug - INFO - _internal.py:97 - 127.0.0.1 - - [25/Aug/2025 02:12:17] "GET /static/styles/style.css HTTP/1.1" 200 -
+2025-08-25 02:12:17,889 - werkzeug - INFO - _internal.py:97 - 127.0.0.1 - - [25/Aug/2025 02:12:17] "GET /static/images/CASSIEBOT-Wave.png HTTP/1.1" 200 -
+2025-08-25 02:12:18,201 - werkzeug - INFO - _internal.py:97 - 127.0.0.1 - - [25/Aug/2025 02:12:18] "GET /static/scripts/script.js HTTP/1.1" 200 -
+2025-08-25 02:12:30,905 - src.services.rag_service - INFO - rag_service.py:304 - Retrieved 3 chunks in 14.77ms
+2025-08-25 02:12:30,905 - src.services.rag_service - INFO - logging_utils.py:93 - Operation 'Context retrieval for: what are requirements for loan...' completed in 14.77ms
+2025-08-25 02:12:32,075 - src.services.llm_service - ERROR - llm_service.py:109 - Error generating response with Gemini: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. [violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-1.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 50
+}
+, links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, retry_delay {
+  seconds: 27
+}
+]
+2025-08-25 02:12:32,075 - src.services.llm_service - INFO - logging_utils.py:93 - Operation 'gemini_generation' completed in 1169.55ms
+2025-08-25 02:12:32,075 - src.core.chat_engine - INFO - chat_engine.py:153 - Successfully processed chat request in 1184.32ms
+2025-08-25 02:12:32,075 - src.core.chat_engine - INFO - logging_utils.py:93 - Operation 'Chat request processing: what are requirements for loan...' completed in 1184.32ms
+2025-08-25 02:12:32,075 - werkzeug - INFO - _internal.py:97 - 127.0.0.1 - - [25/Aug/2025 02:12:32] "POST /api/ask HTTP/1.1" 200 -
+2025-08-25 14:41:21,394 - src.services.llm_service - INFO - llm_service.py:58 - Initialized Gemini model: gemini-1.5-flash
+2025-08-25 14:41:21,394 - src.services.session_service - INFO - session_service.py:243 - Started session cleanup thread
+2025-08-25 14:41:21,408 - src.core.app_factory - INFO - app_factory.py:78 - Flask application created successfully
+2025-08-25 14:41:21,408 - __main__ - INFO - main.py:52 - Initializing CASSIE chat engine...
+2025-08-25 14:41:21,408 - src.core.chat_engine - INFO - chat_engine.py:63 - Initializing CASSIE chat engine...
+2025-08-25 14:41:49,970 - sentence_transformers.SentenceTransformer - INFO - SentenceTransformer.py:227 - Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2025-08-25 14:41:54,201 - src.services.rag_service - INFO - rag_service.py:96 - Initialized embeddings with model: sentence-transformers/all-MiniLM-L6-v2
+2025-08-25 14:41:54,201 - src.services.rag_service - INFO - rag_service.py:78 - Building new vector store (documents changed or force rebuild)
+2025-08-25 14:41:54,227 - src.services.document_service - INFO - document_service.py:95 - Processed text file: BPI-LOAN_Intelligence.txt
+2025-08-25 14:41:54,235 - src.services.document_service - INFO - document_service.py:95 - Processed text file: LOAN-TERMS_Intelligence.txt
+2025-08-25 14:41:54,237 - src.services.document_service - INFO - document_service.py:113 - No Q&A source file found
+2025-08-25 14:41:54,240 - src.services.document_service - INFO - document_service.py:203 - Extracted 134 Q&A pairs from BPI-LOAN_Intelligence.txt
+2025-08-25 14:41:54,242 - src.services.document_service - INFO - document_service.py:203 - Extracted 38 Q&A pairs from LOAN-TERMS_Intelligence.txt
+2025-08-25 14:41:54,244 - src.services.document_service - INFO - logging_utils.py:93 - Operation 'Loading documents from documents' completed in 42.93ms
+2025-08-25 14:41:54,245 - src.services.document_service - INFO - document_service.py:71 - Loaded 586 document chunks from documents
+2025-08-25 14:41:57,980 - faiss.loader - INFO - loader.py:131 - Loading faiss with AVX2 support.
+2025-08-25 14:41:58,179 - faiss.loader - INFO - loader.py:133 - Successfully loaded faiss with AVX2 support.
+2025-08-25 14:41:58,221 - src.services.rag_service - INFO - logging_utils.py:93 - Operation 'Vector store creation' completed in 3970.89ms
+2025-08-25 14:41:58,244 - src.services.document_service - INFO - document_service.py:471 - Saved 586 chunks with document times to data/vector_store\chunks.json
+2025-08-25 14:41:58,244 - src.services.rag_service - INFO - rag_service.py:192 - Saved vector store to data/vector_store
+2025-08-25 14:41:58,244 - src.services.rag_service - INFO - rag_service.py:135 - Built vector store with 586 documents
+2025-08-25 14:41:58,244 - src.services.rag_service - INFO - rag_service.py:81 - RAG service initialized with 586 chunks
+2025-08-25 14:41:58,244 - src.services.rag_service - INFO - logging_utils.py:93 - Operation 'RAG service initialization' completed in 36836.51ms
+2025-08-25 14:41:58,244 - src.core.chat_engine - INFO - chat_engine.py:70 - CASSIE chat engine initialized successfully
+2025-08-25 14:41:58,244 - __main__ - INFO - main.py:62 - CASSIE server starting on 0.0.0.0:7860
+2025-08-25 14:41:58,244 - __main__ - INFO - main.py:63 - Debug mode: True
+2025-08-25 14:41:58,305 - werkzeug - INFO - _internal.py:97 - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:7860
+ * Running on http://192.168.48.78:7860
+2025-08-25 14:41:58,305 - werkzeug - INFO - _internal.py:97 - [33mPress CTRL+C to quit[0m
+2025-08-25 14:41:58,307 - werkzeug - INFO - _internal.py:97 -  * Restarting with stat
+2025-08-25 14:42:00,610 - src.services.llm_service - INFO - llm_service.py:58 - Initialized Gemini model: gemini-1.5-flash
+2025-08-25 14:42:00,610 - src.services.session_service - INFO - session_service.py:243 - Started session cleanup thread
+2025-08-25 14:42:00,610 - src.core.app_factory - INFO - app_factory.py:78 - Flask application created successfully
+2025-08-25 14:42:00,610 - __main__ - INFO - main.py:52 - Initializing CASSIE chat engine...
+2025-08-25 14:42:00,610 - src.core.chat_engine - INFO - chat_engine.py:63 - Initializing CASSIE chat engine...
+2025-08-25 14:42:06,374 - sentence_transformers.SentenceTransformer - INFO - SentenceTransformer.py:227 - Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2025-08-25 14:42:10,309 - src.services.rag_service - INFO - rag_service.py:96 - Initialized embeddings with model: sentence-transformers/all-MiniLM-L6-v2
+2025-08-25 14:42:10,309 - src.services.rag_service - INFO - rag_service.py:78 - Building new vector store (documents changed or force rebuild)
+2025-08-25 14:42:10,341 - src.services.document_service - INFO - document_service.py:95 - Processed text file: BPI-LOAN_Intelligence.txt
+2025-08-25 14:42:10,349 - src.services.document_service - INFO - document_service.py:95 - Processed text file: LOAN-TERMS_Intelligence.txt
+2025-08-25 14:42:10,349 - src.services.document_service - INFO - document_service.py:113 - No Q&A source file found
+2025-08-25 14:42:10,352 - src.services.document_service - INFO - document_service.py:203 - Extracted 134 Q&A pairs from BPI-LOAN_Intelligence.txt
+2025-08-25 14:42:10,356 - src.services.document_service - INFO - document_service.py:203 - Extracted 38 Q&A pairs from LOAN-TERMS_Intelligence.txt
+2025-08-25 14:42:10,357 - src.services.document_service - INFO - logging_utils.py:93 - Operation 'Loading documents from documents' completed in 47.62ms
+2025-08-25 14:42:10,358 - src.services.document_service - INFO - document_service.py:71 - Loaded 586 document chunks from documents
+2025-08-25 14:42:14,190 - faiss.loader - INFO - loader.py:131 - Loading faiss with AVX2 support.
+2025-08-25 14:42:14,248 - faiss.loader - INFO - loader.py:133 - Successfully loaded faiss with AVX2 support.
+2025-08-25 14:42:14,284 - src.services.rag_service - INFO - logging_utils.py:93 - Operation 'Vector store creation' completed in 3921.13ms
+2025-08-25 14:42:14,305 - src.services.document_service - INFO - document_service.py:471 - Saved 586 chunks with document times to data/vector_store\chunks.json
+2025-08-25 14:42:14,305 - src.services.rag_service - INFO - rag_service.py:192 - Saved vector store to data/vector_store
+2025-08-25 14:42:14,305 - src.services.rag_service - INFO - rag_service.py:135 - Built vector store with 586 documents
+2025-08-25 14:42:14,307 - src.services.rag_service - INFO - rag_service.py:81 - RAG service initialized with 586 chunks
+2025-08-25 14:42:14,307 - src.services.rag_service - INFO - logging_utils.py:93 - Operation 'RAG service initialization' completed in 13696.80ms
+2025-08-25 14:42:14,307 - src.core.chat_engine - INFO - chat_engine.py:70 - CASSIE chat engine initialized successfully
+2025-08-25 14:42:14,307 - __main__ - INFO - main.py:62 - CASSIE server starting on 0.0.0.0:7860
+2025-08-25 14:42:14,307 - __main__ - INFO - main.py:63 - Debug mode: True
+2025-08-25 14:42:14,325 - werkzeug - WARNING - _internal.py:97 -  * Debugger is active!
+2025-08-25 14:42:14,336 - werkzeug - INFO - _internal.py:97 -  * Debugger PIN: 653-965-004
+2025-08-25 15:30:00,212 - src.services.llm_service - INFO - llm_service.py:58 - Initialized Gemini model: gemini-1.5-flash
+2025-08-25 15:30:00,213 - src.services.session_service - INFO - session_service.py:243 - Started session cleanup thread
+2025-08-25 15:30:00,219 - src.core.app_factory - INFO - app_factory.py:78 - Flask application created successfully
+2025-08-25 15:30:00,219 - __main__ - INFO - main.py:52 - Initializing CASSIE chat engine...
+2025-08-25 15:30:00,220 - src.core.chat_engine - INFO - chat_engine.py:63 - Initializing CASSIE chat engine...
+2025-08-25 15:30:11,977 - sentence_transformers.SentenceTransformer - INFO - SentenceTransformer.py:227 - Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2025-08-25 15:30:15,711 - src.services.rag_service - INFO - rag_service.py:96 - Initialized embeddings with model: sentence-transformers/all-MiniLM-L6-v2
+2025-08-25 15:30:15,712 - src.services.rag_service - INFO - rag_service.py:78 - Building new vector store (documents changed or force rebuild)
+2025-08-25 15:30:15,762 - src.services.document_service - INFO - document_service.py:95 - Processed text file: BPI-LOAN_Intelligence.txt
+2025-08-25 15:30:15,782 - src.services.document_service - INFO - document_service.py:95 - Processed text file: LOAN-TERMS_Intelligence.txt
+2025-08-25 15:30:15,784 - src.services.document_service - INFO - document_service.py:113 - No Q&A source file found
+2025-08-25 15:30:15,787 - src.services.document_service - INFO - document_service.py:203 - Extracted 134 Q&A pairs from BPI-LOAN_Intelligence.txt
+2025-08-25 15:30:15,796 - src.services.document_service - INFO - document_service.py:203 - Extracted 38 Q&A pairs from LOAN-TERMS_Intelligence.txt
+2025-08-25 15:30:15,798 - src.services.document_service - INFO - logging_utils.py:93 - Operation 'Loading documents from documents' completed in 85.93ms
+2025-08-25 15:30:15,800 - src.services.document_service - INFO - document_service.py:71 - Loaded 586 document chunks from documents
+2025-08-25 15:30:21,360 - faiss.loader - INFO - loader.py:131 - Loading faiss with AVX2 support.
+2025-08-25 15:30:21,529 - faiss.loader - INFO - loader.py:133 - Successfully loaded faiss with AVX2 support.
+2025-08-25 15:30:21,588 - src.services.rag_service - INFO - logging_utils.py:93 - Operation 'Vector store creation' completed in 5769.38ms
+2025-08-25 15:30:21,625 - src.services.document_service - INFO - document_service.py:471 - Saved 586 chunks with document times to data/vector_store\chunks.json
+2025-08-25 15:30:21,626 - src.services.rag_service - INFO - rag_service.py:192 - Saved vector store to data/vector_store
+2025-08-25 15:30:21,626 - src.services.rag_service - INFO - rag_service.py:135 - Built vector store with 586 documents
+2025-08-25 15:30:21,627 - src.services.rag_service - INFO - rag_service.py:81 - RAG service initialized with 586 chunks
+2025-08-25 15:30:21,627 - src.services.rag_service - INFO - logging_utils.py:93 - Operation 'RAG service initialization' completed in 21406.83ms
+2025-08-25 15:30:21,628 - src.core.chat_engine - INFO - chat_engine.py:70 - CASSIE chat engine initialized successfully
+2025-08-25 15:30:21,628 - __main__ - INFO - main.py:62 - CASSIE server starting on 0.0.0.0:7860
+2025-08-25 15:30:21,628 - __main__ - INFO - main.py:63 - Debug mode: True
+2025-08-25 15:30:21,709 - werkzeug - INFO - _internal.py:97 - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:7860
+ * Running on http://192.168.48.78:7860
+2025-08-25 15:30:21,709 - werkzeug - INFO - _internal.py:97 - [33mPress CTRL+C to quit[0m
+2025-08-25 15:30:21,712 - werkzeug - INFO - _internal.py:97 -  * Restarting with stat
+2025-08-25 15:30:25,196 - src.services.llm_service - INFO - llm_service.py:58 - Initialized Gemini model: gemini-1.5-flash
+2025-08-25 15:30:25,197 - src.services.session_service - INFO - session_service.py:243 - Started session cleanup thread
+2025-08-25 15:30:25,206 - src.core.app_factory - INFO - app_factory.py:78 - Flask application created successfully
+2025-08-25 15:30:25,206 - __main__ - INFO - main.py:52 - Initializing CASSIE chat engine...
+2025-08-25 15:30:25,207 - src.core.chat_engine - INFO - chat_engine.py:63 - Initializing CASSIE chat engine...
+2025-08-25 15:30:38,183 - sentence_transformers.SentenceTransformer - INFO - SentenceTransformer.py:227 - Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2025-08-25 15:30:41,764 - src.services.rag_service - INFO - rag_service.py:96 - Initialized embeddings with model: sentence-transformers/all-MiniLM-L6-v2
+2025-08-25 15:30:41,764 - src.services.rag_service - INFO - rag_service.py:78 - Building new vector store (documents changed or force rebuild)
+2025-08-25 15:30:41,820 - src.services.document_service - INFO - document_service.py:95 - Processed text file: BPI-LOAN_Intelligence.txt
+2025-08-25 15:30:41,840 - src.services.document_service - INFO - document_service.py:95 - Processed text file: LOAN-TERMS_Intelligence.txt
+2025-08-25 15:30:41,843 - src.services.document_service - INFO - document_service.py:113 - No Q&A source file found
+2025-08-25 15:30:41,854 - src.services.document_service - INFO - document_service.py:203 - Extracted 134 Q&A pairs from BPI-LOAN_Intelligence.txt
+2025-08-25 15:30:41,864 - src.services.document_service - INFO - document_service.py:203 - Extracted 38 Q&A pairs from LOAN-TERMS_Intelligence.txt
+2025-08-25 15:30:41,867 - src.services.document_service - INFO - logging_utils.py:93 - Operation 'Loading documents from documents' completed in 101.24ms
+2025-08-25 15:30:41,869 - src.services.document_service - INFO - document_service.py:71 - Loaded 586 document chunks from documents
+2025-08-25 15:30:47,915 - faiss.loader - INFO - loader.py:131 - Loading faiss with AVX2 support.
+2025-08-25 15:30:48,037 - faiss.loader - INFO - loader.py:133 - Successfully loaded faiss with AVX2 support.
+2025-08-25 15:30:48,105 - src.services.rag_service - INFO - logging_utils.py:93 - Operation 'Vector store creation' completed in 6217.12ms
+2025-08-25 15:30:48,145 - src.services.document_service - INFO - document_service.py:471 - Saved 586 chunks with document times to data/vector_store\chunks.json
+2025-08-25 15:30:48,145 - src.services.rag_service - INFO - rag_service.py:192 - Saved vector store to data/vector_store
+2025-08-25 15:30:48,146 - src.services.rag_service - INFO - rag_service.py:135 - Built vector store with 586 documents
+2025-08-25 15:30:48,146 - src.services.rag_service - INFO - rag_service.py:81 - RAG service initialized with 586 chunks
+2025-08-25 15:30:48,146 - src.services.rag_service - INFO - logging_utils.py:93 - Operation 'RAG service initialization' completed in 22938.96ms
+2025-08-25 15:30:48,146 - src.core.chat_engine - INFO - chat_engine.py:70 - CASSIE chat engine initialized successfully
+2025-08-25 15:30:48,147 - __main__ - INFO - main.py:62 - CASSIE server starting on 0.0.0.0:7860
+2025-08-25 15:30:48,147 - __main__ - INFO - main.py:63 - Debug mode: True
+2025-08-25 15:30:48,174 - werkzeug - WARNING - _internal.py:97 -  * Debugger is active!
+2025-08-25 15:30:48,202 - werkzeug - INFO - _internal.py:97 -  * Debugger PIN: 653-965-004
+2025-08-25 15:31:10,204 - src.core.chat_engine - INFO - chat_engine.py:63 - Initializing CASSIE chat engine...
+2025-08-25 15:31:10,215 - sentence_transformers.SentenceTransformer - INFO - SentenceTransformer.py:227 - Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2025-08-25 15:31:14,103 - src.services.rag_service - INFO - rag_service.py:96 - Initialized embeddings with model: sentence-transformers/all-MiniLM-L6-v2
+2025-08-25 15:31:14,126 - src.services.rag_service - INFO - rag_service.py:530 - All documents are up to date, no rebuild needed
+2025-08-25 15:31:14,203 - src.services.document_service - INFO - document_service.py:509 - Loaded 586 processed chunks from data/vector_store\chunks.json
+2025-08-25 15:31:14,205 - src.services.rag_service - INFO - rag_service.py:76 - Loaded existing vector store
+2025-08-25 15:31:14,207 - src.services.rag_service - INFO - rag_service.py:81 - RAG service initialized with 586 chunks
+2025-08-25 15:31:14,208 - src.services.rag_service - INFO - logging_utils.py:93 - Operation 'RAG service initialization' completed in 3998.13ms
+2025-08-25 15:31:14,209 - src.core.chat_engine - INFO - chat_engine.py:70 - CASSIE chat engine initialized successfully
+2025-08-25 15:31:14,209 - src.core.app_factory - INFO - app_factory.py:151 - CASSIE chat engine initialized successfully
+2025-08-25 15:31:14,228 - werkzeug - INFO - _internal.py:97 - 127.0.0.1 - - [25/Aug/2025 15:31:14] "GET / HTTP/1.1" 200 -
+2025-08-25 15:31:14,283 - werkzeug - INFO - _internal.py:97 - 127.0.0.1 - - [25/Aug/2025 15:31:14] "GET /static/styles/style.css HTTP/1.1" 200 -
+2025-08-25 15:31:14,297 - werkzeug - INFO - _internal.py:97 - 127.0.0.1 - - [25/Aug/2025 15:31:14] "GET /static/images/CASSIEBOT-Wave.png HTTP/1.1" 200 -
+2025-08-25 15:31:14,553 - werkzeug - INFO - _internal.py:97 - 127.0.0.1 - - [25/Aug/2025 15:31:14] "GET /static/scripts/script.js HTTP/1.1" 200 -
+2025-08-25 15:31:16,298 - werkzeug - INFO - _internal.py:97 - 127.0.0.1 - - [25/Aug/2025 15:31:16] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-08-25 15:31:25,738 - src.services.rag_service - INFO - rag_service.py:304 - Retrieved 3 chunks in 20.76ms
+2025-08-25 15:31:25,738 - src.services.rag_service - INFO - logging_utils.py:93 - Operation 'Context retrieval for: what requirements do I need?...' completed in 20.76ms
+2025-08-25 15:31:27,671 - src.services.llm_service - INFO - llm_service.py:105 - Generated response in 1932.22ms with confidence 1.00
+2025-08-25 15:31:27,671 - src.services.llm_service - INFO - logging_utils.py:93 - Operation 'gemini_generation' completed in 1932.21ms
+2025-08-25 15:31:27,671 - src.core.chat_engine - INFO - chat_engine.py:153 - Successfully processed chat request in 1952.98ms
+2025-08-25 15:31:27,671 - src.core.chat_engine - INFO - logging_utils.py:93 - Operation 'Chat request processing: what requirements do I need?...' completed in 1952.98ms
+2025-08-25 15:31:27,671 - werkzeug - INFO - _internal.py:97 - 127.0.0.1 - - [25/Aug/2025 15:31:27] "POST /api/ask HTTP/1.1" 200 -
+2025-08-25 15:31:52,818 - src.services.rag_service - INFO - rag_service.py:304 - Retrieved 3 chunks in 14.25ms
+2025-08-25 15:31:52,818 - src.services.rag_service - INFO - logging_utils.py:93 - Operation 'Context retrieval for: income documents for employed...' completed in 14.25ms
+2025-08-25 15:31:53,724 - src.services.llm_service - INFO - llm_service.py:105 - Generated response in 906.37ms with confidence 1.00
+2025-08-25 15:31:53,724 - src.services.llm_service - INFO - logging_utils.py:93 - Operation 'gemini_generation' completed in 906.37ms
+2025-08-25 15:31:53,724 - src.core.chat_engine - INFO - chat_engine.py:153 - Successfully processed chat request in 920.63ms
+2025-08-25 15:31:53,724 - src.core.chat_engine - INFO - logging_utils.py:93 - Operation 'Chat request processing: income documents for employed...' completed in 920.63ms
+2025-08-25 15:31:53,724 - werkzeug - INFO - _internal.py:97 - 127.0.0.1 - - [25/Aug/2025 15:31:53] "POST /api/ask HTTP/1.1" 200 -
+2025-08-25 15:32:03,586 - src.services.rag_service - INFO - rag_service.py:304 - Retrieved 3 chunks in 12.14ms
+2025-08-25 15:32:03,587 - src.services.rag_service - INFO - logging_utils.py:93 - Operation 'Context retrieval for: how much will I get...' completed in 13.13ms
+2025-08-25 15:32:04,613 - src.services.llm_service - INFO - llm_service.py:105 - Generated response in 1025.61ms with confidence 1.00
+2025-08-25 15:32:04,613 - src.services.llm_service - INFO - logging_utils.py:93 - Operation 'gemini_generation' completed in 1025.61ms
+2025-08-25 15:32:04,613 - src.core.chat_engine - INFO - chat_engine.py:153 - Successfully processed chat request in 1038.73ms
+2025-08-25 15:32:04,613 - src.core.chat_engine - INFO - logging_utils.py:93 - Operation 'Chat request processing: how much will I get...' completed in 1038.73ms
+2025-08-25 15:32:04,613 - werkzeug - INFO - _internal.py:97 - 127.0.0.1 - - [25/Aug/2025 15:32:04] "POST /api/ask HTTP/1.1" 200 -
+2025-08-25 15:32:20,654 - src.services.rag_service - INFO - rag_service.py:304 - Retrieved 3 chunks in 12.03ms
+2025-08-25 15:32:20,654 - src.services.rag_service - INFO - logging_utils.py:93 - Operation 'Context retrieval for: personal loan...' completed in 12.03ms
+2025-08-25 15:32:21,718 - src.services.llm_service - INFO - llm_service.py:105 - Generated response in 1063.22ms with confidence 1.00
+2025-08-25 15:32:21,718 - src.services.llm_service - INFO - logging_utils.py:93 - Operation 'gemini_generation' completed in 1063.22ms
+2025-08-25 15:32:21,718 - src.core.chat_engine - INFO - chat_engine.py:153 - Successfully processed chat request in 1075.96ms
+2025-08-25 15:32:21,718 - src.core.chat_engine - INFO - logging_utils.py:93 - Operation 'Chat request processing: personal loan...' completed in 1075.96ms
+2025-08-25 15:32:21,718 - werkzeug - INFO - _internal.py:97 - 127.0.0.1 - - [25/Aug/2025 15:32:21] "POST /api/ask HTTP/1.1" 200 -
+2025-08-25 15:32:39,277 - src.services.rag_service - INFO - rag_service.py:304 - Retrieved 3 chunks in 11.27ms
+2025-08-25 15:32:39,277 - src.services.rag_service - INFO - logging_utils.py:93 - Operation 'Context retrieval for: BPI personal loans...' completed in 11.27ms
+2025-08-25 15:32:40,287 - src.services.llm_service - INFO - llm_service.py:105 - Generated response in 1009.63ms with confidence 1.00
+2025-08-25 15:32:40,287 - src.services.llm_service - INFO - logging_utils.py:93 - Operation 'gemini_generation' completed in 1009.63ms
+2025-08-25 15:32:40,287 - src.core.chat_engine - INFO - chat_engine.py:153 - Successfully processed chat request in 1020.90ms
+2025-08-25 15:32:40,287 - src.core.chat_engine - INFO - logging_utils.py:93 - Operation 'Chat request processing: BPI personal loans...' completed in 1020.90ms
+2025-08-25 15:32:40,287 - werkzeug - INFO - _internal.py:97 - 127.0.0.1 - - [25/Aug/2025 15:32:40] "POST /api/ask HTTP/1.1" 200 -
+2025-08-25 15:32:54,074 - src.services.rag_service - INFO - rag_service.py:304 - Retrieved 3 chunks in 10.19ms
+2025-08-25 15:32:54,074 - src.services.rag_service - INFO - logging_utils.py:93 - Operation 'Context retrieval for: how to check account details...' completed in 10.19ms
+2025-08-25 15:32:55,014 - src.services.llm_service - INFO - llm_service.py:105 - Generated response in 938.29ms with confidence 0.90
+2025-08-25 15:32:55,014 - src.services.llm_service - INFO - logging_utils.py:93 - Operation 'gemini_generation' completed in 938.29ms
+2025-08-25 15:32:55,014 - src.core.chat_engine - INFO - chat_engine.py:153 - Successfully processed chat request in 949.48ms
+2025-08-25 15:32:55,014 - src.core.chat_engine - INFO - logging_utils.py:93 - Operation 'Chat request processing: how to check account details...' completed in 949.48ms
+2025-08-25 15:32:55,029 - werkzeug - INFO - _internal.py:97 - 127.0.0.1 - - [25/Aug/2025 15:32:55] "POST /api/ask HTTP/1.1" 200 -
+2025-08-25 15:33:08,917 - src.services.rag_service - INFO - rag_service.py:304 - Retrieved 3 chunks in 12.79ms
+2025-08-25 15:33:08,917 - src.services.rag_service - INFO - logging_utils.py:93 - Operation 'Context retrieval for: why would you ask about that...' completed in 12.79ms
+2025-08-25 15:33:09,732 - src.services.llm_service - INFO - llm_service.py:105 - Generated response in 814.82ms with confidence 0.70
+2025-08-25 15:33:09,732 - src.services.llm_service - INFO - logging_utils.py:93 - Operation 'gemini_generation' completed in 814.82ms
+2025-08-25 15:33:09,732 - src.core.chat_engine - INFO - chat_engine.py:153 - Successfully processed chat request in 827.61ms
+2025-08-25 15:33:09,732 - src.core.chat_engine - INFO - logging_utils.py:93 - Operation 'Chat request processing: why would you ask about that...' completed in 827.61ms
+2025-08-25 15:33:09,732 - werkzeug - INFO - _internal.py:97 - 127.0.0.1 - - [25/Aug/2025 15:33:09] "POST /api/ask HTTP/1.1" 200 -
+2025-08-25 15:33:28,509 - src.services.rag_service - INFO - rag_service.py:304 - Retrieved 3 chunks in 19.89ms
+2025-08-25 15:33:28,509 - src.services.rag_service - INFO - logging_utils.py:93 - Operation 'Context retrieval for: eligibility criteria...' completed in 19.89ms
+2025-08-25 15:33:29,566 - src.services.llm_service - INFO - llm_service.py:105 - Generated response in 1057.22ms with confidence 1.00
+2025-08-25 15:33:29,566 - src.services.llm_service - INFO - logging_utils.py:93 - Operation 'gemini_generation' completed in 1057.22ms
+2025-08-25 15:33:29,566 - src.core.chat_engine - INFO - chat_engine.py:153 - Successfully processed chat request in 1077.11ms
+2025-08-25 15:33:29,566 - src.core.chat_engine - INFO - logging_utils.py:93 - Operation 'Chat request processing: eligibility criteria...' completed in 1077.11ms
+2025-08-25 15:33:29,566 - werkzeug - INFO - _internal.py:97 - 127.0.0.1 - - [25/Aug/2025 15:33:29] "POST /api/ask HTTP/1.1" 200 -
+2025-08-25 15:33:51,845 - src.services.rag_service - INFO - rag_service.py:304 - Retrieved 3 chunks in 13.13ms
+2025-08-25 15:33:51,845 - src.services.rag_service - INFO - logging_utils.py:93 - Operation 'Context retrieval for: I am unemployed...' completed in 13.13ms
+2025-08-25 15:33:52,803 - src.services.llm_service - INFO - llm_service.py:105 - Generated response in 957.90ms with confidence 1.00
+2025-08-25 15:33:52,803 - src.services.llm_service - INFO - logging_utils.py:93 - Operation 'gemini_generation' completed in 957.90ms
+2025-08-25 15:33:52,803 - src.core.chat_engine - INFO - chat_engine.py:153 - Successfully processed chat request in 971.03ms
+2025-08-25 15:33:52,803 - src.core.chat_engine - INFO - logging_utils.py:93 - Operation 'Chat request processing: I am unemployed...' completed in 971.04ms
+2025-08-25 15:33:52,803 - werkzeug - INFO - _internal.py:97 - 127.0.0.1 - - [25/Aug/2025 15:33:52] "POST /api/ask HTTP/1.1" 200 -
